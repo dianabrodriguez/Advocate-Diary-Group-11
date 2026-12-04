@@ -462,7 +462,7 @@
           <div class="hero-copy">
             <p class="eyebrow">A considered space for your practice</p>
             <h1>Your cases, in good order.</h1>
-            <p class="lead">Case files, hearing notes, reminders and legal references kept together in one private workspace for advocates in India.</p>
+            <p class="lead">Case files, hearing notes, reminders and legal references kept together in one private workspace for advocates in large cities.</p>
             <div class="actions">
               ${user ? `<a class="btn" href="#/">Open my workspace</a>`
                      : `<a class="btn" href="#/login">Sign in</a><a class="btn btn-ghost" href="#/register">Register as an advocate</a>`}
@@ -633,7 +633,7 @@
             <div class="grid-2">
               ${field({ name: 'name', label: 'Full name', required: true, attrs: 'autocomplete="name"' })}
               ${field({ name: 'email', label: 'Email', type: 'email', required: true, attrs: 'autocomplete="email"' })}
-              ${field({ name: 'phone', label: 'Mobile number', type: 'tel', required: true, hint: 'Indian mobile, e.g. +91 98100 12345', attrs: 'autocomplete="tel"' })}
+              ${field({ name: 'phone', label: 'Mobile number', type: 'tel', required: true, hint: 'American mobile, e.g. +1 813-606-8593', attrs: 'autocomplete="tel"' })}
               ${field({ name: 'enrollment', label: 'Bar Council enrollment no.', required: true, hint: 'Format: STATE/NUMBER/YEAR, e.g. D/1234/2015' })}
               ${field({ name: 'address', label: 'Office address', required: true, full: true, attrs: 'autocomplete="street-address"' })}
               ${field({ name: 'password', label: 'Password', type: 'password', required: true, hint: 'At least 8 characters, with a letter and a number', attrs: 'autocomplete="new-password"' })}
@@ -662,7 +662,7 @@
         if (v('name').length < 3) errors.name = 'Enter your full name.';
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) errors.email = 'Enter a valid email address.';
         else if (users.some(u => u.email.toLowerCase() === v('email').toLowerCase())) errors.email = 'An account with this email already exists. Try signing in.';
-        if (!PHONE_RE.test(v('phone'))) errors.phone = 'Enter a 10-digit Indian mobile number.';
+        if (!PHONE_RE.test(v('phone'))) errors.phone = 'Enter a 9-digit american mobile number.';
         if (v('address').length < 5) errors.address = 'Enter your office address.';
         const enrol = v('enrollment').toUpperCase();
         const m = enrol.match(ENROLL_RE);
