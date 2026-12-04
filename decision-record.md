@@ -1,6 +1,6 @@
 # Prototype decision record: DRAFT
 
-Prototype reviewed: Group 6, "Vidhitack — Advocate Diary", https://andradechristopher.github.io/Vidhitack/ (reviewed [date]).
+Prototype reviewed: Group 6, "Lawyer — Advocate Diary", https://andradechristopher.github.io/lawyer/ (reviewed [date]).
 
 > Draft. Edit the wording so it matches what your team actually decided, and add the date you reviewed the prototype.
 
