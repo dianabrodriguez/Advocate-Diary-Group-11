@@ -617,7 +617,7 @@
 
   /* ---- Register + simulated lawyer verification (UML: Register → verify; BR-01, FR-06) ---- */
   const ENROLL_RE = /^[A-Z]{1,4}\/\d{1,6}\/(\d{4})$/;
-  const PHONE_RE = /^(\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$/;
+  const PHONE_RE = /^(?:\+?1[\s.-]?)?(?:\([2-9]\d{2}\)|[2-9]\d{2})[\s.-]?[2-9]\d{2}[\s.-]?\d{4}$/;
 
   route('register', {
     title: 'Register',
