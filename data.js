@@ -32,13 +32,13 @@
     users: [
       {
         id: 'L-1001', role: 'lawyer', name: 'Adv. Priya Sharma',
-        address: 'Saket, New Delhi', phone: '+91 98100 00001',
+        address: 'Saket, New Delhi', phone: '+1 3057983345',
         email: 'demo.lawyer@example.com', enrollment: 'D/1234/2015',
         verified: true, demoPassword: 'Demo@123', createdAt: daysFromNow(-200)
       },
       {
         id: 'L-1002', role: 'lawyer', name: 'Adv. Rohan Iyer',
-        address: 'Fort, Mumbai', phone: '+91 98200 00002',
+        address: 'Fort, Mumbai', phone: '+1 9632584123',
         email: 'rohan.iyer@example.com', enrollment: 'MAH/5521/2019',
         verified: true, demoPassword: 'Demo@123', createdAt: daysFromNow(-90)
       },
