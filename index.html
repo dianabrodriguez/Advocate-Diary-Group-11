@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vidhitack — Advocate Diary</title>
+  <meta name="description" content="A case workspace for legal professionals in India. ISM 3113 Group 11 final project (class demonstration).">
+  <meta name="theme-color" content="#17251f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="logged-out">
+  <a class="skip-link" href="#view">Skip to content</a>
+
+  <div class="demo-banner" role="note">
+    <strong>Class demonstration.</strong> Sign-in, lawyer verification and data storage are simulated in this browser.
+    Please don't enter real personal or client information. <a href="#/privacy">Details</a>
+  </div>
+
+  <!-- Header shown to visitors who are not signed in -->
+  <header class="public-header">
+    <a class="brand" href="#/home" aria-label="Vidhitack Advocate Diary home">
+      <span class="logo" aria-hidden="true">V</span>
+      <span class="brand-text"><strong>Vidhitack</strong><small>“Advocate Diary”</small></span>
+    </a>
+    <nav class="public-nav" aria-label="Public">
+      <a href="#/home" data-route="home">Home</a>
+      <a href="#/news" data-route="news">News &amp; blogs</a>
+      <a href="#/login" class="btn btn-sm">Sign in</a>
+      <a href="#/register" class="btn btn-sm btn-ghost">Register</a>
+    </nav>
+  </header>
+
+  <div class="shell">
+    <!-- Sidebar shown after sign-in -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#/" aria-label="Workspace home">
+        <span class="logo" aria-hidden="true">V</span>
+        <span class="brand-text"><strong>Vidhitack</strong><small>“Advocate Diary”</small></span>
+      </a>
+      <nav id="side-nav"></nav>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <div class="main">
+      <div class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="crumb" id="crumb">Workspace</div>
+        <div class="search" role="search">
+          <input id="global-search" type="search" autocomplete="off"
+                 placeholder="Search cases, references, forms…" aria-label="Search cases, references and forms">
+          <kbd class="kbd" aria-hidden="true">Ctrl K</kbd>
+          <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <div class="user-badge" id="user-badge"></div>
+        <button class="btn btn-sm btn-ghost" id="logout-btn" type="button">Log out</button>
+      </div>
+
+      <main id="view" tabindex="-1"></main>
+
+      <footer class="footer">
+        <span>VIDHITACK “Advocate Diary”</span>
+        <span>Built for a more considered practice · ISM 3113 Group 11 class demo</span>
+      </footer>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div id="modal-root"></div>
+
+  <!-- Shared data layer, then one module per team member, then start -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cases.js"></script>
+  <script src="js/resources.js"></script>
+  <script>App.start();</script>
+</body>
+</html>
