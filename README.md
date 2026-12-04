@@ -2,7 +2,7 @@
 
 ISM 3113 Systems Analysis & Design: final project, **Group 11**.
 
-A browser-based case workspace for lawyers and advocates. Lawyers from any country can register; the legal resources currently cover India. Lawyers keep a diary of their cases (log book, hearing calendar, reminders and documents), go to the official e-filing portals, download model forms, look up landmark judgments and the main acts, read news and blogs, and send feedback. An administrator keeps the shared content up to date and can add court notices and log updates to any case.
+A browser-based case workspace for lawyers and advocates. Lawyers from any country can register. Quick references, e-books and exam information cover the United States; filing links and model forms currently cover India. Lawyers keep a diary of their cases (log book, hearing calendar, reminders and documents), go to the official e-filing portals, download model forms, look up landmark judgments and the main acts, read news and blogs, and send feedback. An administrator keeps the shared content up to date and can add court notices and log updates to any case.
 
 - **Live site:** https://dianabrodriguez.github.io/Advocate-Diary-Group-11/ *(confirm after enabling GitHub Pages)*
 - **Repository:** https://github.com/dianabrodriguez/Advocate-Diary-Group-11
@@ -34,8 +34,8 @@ These are fake demo accounts. You can also **Register** a new lawyer account. Ch
 | Calendar | Month view of hearings, reminders and court notices. Admins can add court notices. |
 | File online | Links to official e-filing and case-status portals. Asks for confirmation before leaving the site. |
 | Model forms | Preview and download templates (.txt). |
-| Quick references / E-books | Searchable landmark judgments. Summaries and key parts of the main acts, with links to India Code. |
-| Judicial exams | Information on the AIBE and the judicial service exams. |
+| Quick references / E-books | Searchable landmark U.S. court decisions. The U.S. Constitution, federal rules, Title 18 and the UCC, with summaries, key parts and links to the full text. |
+| Bar & judicial exams | NextGen UBE, legacy UBE, MPRE, the Florida Bar exam, and how U.S. judges are chosen. |
 | Feedback | Validated form with a rating. Lawyers see their own feedback and its status. |
 | Admin panel | Add, edit and delete news, model forms, filing links, references, e-books and exams. Read feedback and mark it reviewed. View all cases and lawyers. |
 | Auto-save | Case, log book and feedback forms save a draft while you type and restore it if the page is closed or reloaded. |
@@ -50,7 +50,7 @@ These are fake demo accounts. You can also **Register** a new lawyer account. Ch
 - **File online** only links to the official portals. Nothing is submitted.
 - **Documents:** files over 1.5 MB are saved by name only, because browser storage is limited to about 5 MB. Files over 5 MB and program files (.exe, .bat, .js …) are rejected.
 - **Content:** news, blogs, references, forms and exam information are sample content written for the class demo. They are not legal advice.
-- **Scope:** worldwide registration (interview NFR-03). Filing links, references, e-books and exam information currently cover India, the case's setting, and are labeled "Currently: India". Admins can add material for other countries.
+- **Scope:** worldwide registration (interview NFR-03). Quick references, e-books and exam information cover the United States (labeled "United States"). Filing links and model forms still cover India, the case's setting (labeled "Currently: India"). Admins can add material for other countries.
 
 ## Project structure
 

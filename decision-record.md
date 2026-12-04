@@ -17,7 +17,7 @@ Prototype reviewed: Group 6, "Vidhitack — Advocate Diary", https://andradechri
 
 | Conflict | Sources | Resolution (design rule: case scope first) |
 |---|---|---|
-| Worldwide vs India | NFR-03 says "available worldwide"; C-02/A-03 and the problem statement are set in India | Worldwide access fits within the case's scope (it adds users without removing any case function), so the team honored NFR-03. Anyone licensed in any country can register. Resource content stays India-focused, as in the case, and is labeled "Currently: India". |
+| Worldwide vs India | NFR-03 says "available worldwide"; C-02/A-03 and the problem statement are set in India | Worldwide access fits within the case's scope (it adds users without removing any case function), so the team honored NFR-03. Anyone licensed in any country can register. Each resource page is labeled with the country it covers (United States for references, e-books and exams; India for filing links and model forms). |
 | MySQL server vs static hosting | Deployment diagram 11.8 vs GitHub Pages | localStorage simulation, clearly labeled. |
 | Who uploads documents | Use case diagram links Upload documents near the Admin; activity diagram has the Lawyer upload | Lawyer uploads to their own case (activity diagram). Admin can view. |
 | News before login | Interview lists news as a platform feature; use case/state diagram allow viewing blogs without logging in | News & blogs is public. Everything else needs sign-in. |

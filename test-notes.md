@@ -27,10 +27,10 @@ Browser(s): __________   Widths: 1440 px desktop and 390 px phone (DevTools devi
 | TC-18 | As admin, add a court notice to a case | Lawyer sees it on their calendar | |
 | TC-19 | File online → Open portal → Confirm | Official site opens in a new tab | |
 | TC-20 | Preview and download the Vakalatnama | Preview shows, .txt downloads | |
-| TC-21 | Search references for `arrest` | D.K. Basu and Arnesh Kumar shown | |
+| TC-21 | Search references for `arrest` | Terry v. Ohio and Miranda v. Arizona shown | |
 | TC-22 | Search references for `zzzz` | "No references found" empty state | |
-| TC-23 | Open E-books → Read the official text | India Code opens in a new tab | |
-| TC-24 | Open Judicial exams | Three exams listed | |
+| TC-23 | Open E-books → Read the full official text | The official source (e.g. National Archives) opens in a new tab | |
+| TC-24 | Open Bar & judicial exams | Five entries listed (NextGen UBE, UBE, MPRE, Florida Bar exam, becoming a judge) | |
 | TC-25 | Signed out, open News & blogs; filter Blog | Posts visible without sign-in. Filter works | |
 | TC-26 | Submit feedback with no rating | Blocked: "Choose a rating from 1 to 5." | |
 | TC-27 | Submit valid feedback; as admin mark it reviewed | Appears in admin inbox. Status changes for the lawyer | |

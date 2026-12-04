@@ -318,7 +318,7 @@
         ['forms', 'Model forms', '⎙'],
         ['references', 'Quick references', '§'],
         ['books', 'E-books', '❐'],
-        ['exams', 'Judicial exams', '✦'],
+        ['exams', 'Bar & judicial exams', '✦'],
         ['news', 'News & blogs', '✉']
       ]],
       ['Account', [
@@ -492,8 +492,8 @@
               ['▦', 'Never miss a hearing', 'Hearing dates and reminders appear on your calendar automatically.', 'calendar'],
               ['↗', 'File online', 'Go straight to the official e-filing portals.', 'filing'],
               ['⎙', 'Model forms', 'Download common templates such as a vakalatnama or affidavit.', 'forms'],
-              ['§', 'Quick references & e-books', 'Search landmark judgments and read the key parts of the main acts.', 'references'],
-              ['✦', 'Judicial exams', 'Find information on the AIBE and judicial service exams.', 'exams']
+              ['§', 'Quick references & e-books', 'Search landmark U.S. cases and read the key parts of the Constitution and federal rules.', 'references'],
+              ['✦', 'Bar & judicial exams', 'Find information on the NextGen UBE, MPRE and the Florida Bar exam.', 'exams']
             ].map(([i, t, d, r]) => `<a class="feature card" href="#/${r}"><span class="feature-icon" aria-hidden="true">${i}</span><h3>${t}</h3><p>${d}</p></a>`).join('')}
           </div>
         </section>
@@ -802,7 +802,7 @@
             <ul>
               <li><strong>Sign-in</strong> checks accounts saved in this browser. Passwords are hashed, but this is not a secure login.</li>
               <li><strong>Lawyer verification</strong> checks only the bar / licence number's format. No bar council or licensing records are contacted.</li>
-              <li><strong>Resources</strong> (filing links, references, e-books, exams) currently cover India. Administrators can add material for other countries.</li>
+              <li><strong>Resources:</strong> quick references, e-books and exam information cover the United States. Filing links and model forms currently cover India. Administrators can add material for other countries.</li>
               <li><strong>Database:</strong> the design calls for a MySQL server. Browser storage stands in for it here.</li>
               <li><strong>Sharing a case</strong> copies a summary to your clipboard. Nothing is sent to anyone.</li>
               <li><strong>File online</strong> opens the official portals in a new tab. Nothing is submitted for you.</li>

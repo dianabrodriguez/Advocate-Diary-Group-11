@@ -18,9 +18,9 @@
 | 11 | Update calendar (Admin) | — | Calendar nav item | Month calendar. Admin adds court notices that appear on the lawyer's calendar | Implemented | TC-18 |
 | 12 | Filing online → Display links → Redirect to respective page | — | — | File online page. Confirmation, then opens the official portal in a new tab. Pop-up blocked message | Simulated (link only, no integration) | TC-19 |
 | 13 | Download model forms → Display forms → Download | — | — | Search and filter forms, preview, download .txt | Implemented (demo templates) | TC-20 |
-| 14 | Reference → Quick references | FR-03, BR-04, NFR-01 | "Case library" nav item | Searchable, filterable list of landmark judgments with an empty state | Implemented (sample content) | TC-21, TC-22 |
-| 15 | Reference → Books (problem statement: detailed information about laws) | BR-06 | "Legal resources" nav item | E-books page with summaries, key parts of each act, and links to India Code. Admin can edit the key parts | Implemented | TC-23 |
-| 16 | Judicial exam information (problem statement) | — | — | Judicial exams page | Implemented (general info) | TC-24 |
+| 14 | Reference → Quick references | FR-03, BR-04, NFR-01 | "Case library" nav item | Searchable, filterable list of landmark U.S. court decisions with an empty state | Implemented (sample content) | TC-21, TC-22 |
+| 15 | Reference → Books (problem statement: detailed information about laws) | BR-06 | "Legal resources" nav item | E-books page (U.S. Constitution, federal rules, Title 18, UCC) with summaries, key parts and links to the full text. Admin can edit the key parts | Implemented | TC-23 |
+| 16 | Judicial exam information (problem statement) | — | — | Bar & judicial exams page (NextGen UBE, UBE, MPRE, Florida Bar exam, becoming a judge) | Implemented (general info) | TC-24 |
 | 17 | View blogs and news updates (use case; public in state 11.5) | FR-04, BR-06 | "Legal updates" nav item | Public News & blogs page with News/Blog filter. Latest posts on the home page. Admin manages posts | Implemented (sample content) | TC-25 |
 | 18 | Feedback → Add feedback | — | "Feedback" nav item | Validated feedback form with rating. Admin inbox with "mark reviewed" | Implemented | TC-26, TC-27 |
 | 19 | Admin: displayLink / displayForms / displayRef (class 11.6) | — | — | Admin panel editors for links, forms, references, e-books, exams, news. URL validation | Implemented | TC-28 |
