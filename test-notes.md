@@ -8,14 +8,14 @@ Browser(s): __________   Widths: 1440 px desktop and 390 px phone (DevTools devi
 | ID | Scenario and action | Expected result | Observed result / Pass-Fail / fix |
 |---|---|---|---|
 | TC-01 | Register with phone `12`, no country and licence number `bad` | Three messages (phone, country, licence number), verification rejected, no account created | |
-| TC-02 | Register as a U.S. attorney: phone `+1 813 555 0199`, bar number `FL-0555555` | "Verified (simulated)" steps, signed in, badge shows the bar number | |
+| TC-02 | Register from another country: Dominican Republic, phone `+1 809 555 0199`, licence `CARD-45821` | "Verified (simulated)" steps, signed in, badge shows the country | |
 | TC-03 | Sign in with the wrong password | "Email or password is incorrect.", password cleared | |
 | TC-04 | Sign in with the demo lawyer | Overview opens with a welcome message | |
 | TC-05 | Click Log out → Confirm | Returned to Sign in with a message | |
 | TC-06 | Set auto-logout to 1 minute, wait | Warning at 30 s, then signed out with a message | |
 | TC-07 | Open Overview | Counts, next 14 days and recent logs match the sample data | |
 | TC-08 | Submit Add case with nothing filled in | Blocked, 7 fields highlighted with messages | |
-| TC-09 | Add a Criminal → Pretrial release case with number `8:26-cr-00099` | Case detail opens. Case in My cases and on calendar | |
+| TC-09 | Add a Criminal → Bail case with valid data | Case detail opens. Case in My cases and on calendar | |
 | TC-10 | Add a case with a filing date in the future, or a duplicate case number | Blocked with an explanation | |
 | TC-11 | Edit a case and change the next hearing | Saved, calendar shows the new date | |
 | TC-12 | Delete a case → Confirm | Removed from list, calendar and log book | |
@@ -26,11 +26,11 @@ Browser(s): __________   Widths: 1440 px desktop and 390 px phone (DevTools devi
 | TC-17 | Add a log book entry under 5 characters, then a valid one | First blocked, second appears at the top | |
 | TC-18 | As admin, add a court notice to a case | Lawyer sees it on their calendar | |
 | TC-19 | File online → Open portal → Confirm | Official site opens in a new tab | |
-| TC-20 | Preview and download the Notice of appearance | Preview shows, .txt downloads | |
-| TC-21 | Search references for `arrest` | Terry v. Ohio and Miranda v. Arizona shown | |
+| TC-20 | Preview and download the Vakalatnama | Preview shows, .txt downloads | |
+| TC-21 | Search references for `arrest` | D.K. Basu and Arnesh Kumar shown | |
 | TC-22 | Search references for `zzzz` | "No references found" empty state | |
-| TC-23 | Open E-books → Read the full official text | The official source (e.g. National Archives) opens in a new tab | |
-| TC-24 | Open Bar & judicial exams | Five entries listed (NextGen UBE, UBE, MPRE, Florida Bar exam, becoming a judge) | |
+| TC-23 | Open E-books → Read the official text | India Code opens in a new tab | |
+| TC-24 | Open Judicial exams | Three exams listed | |
 | TC-25 | Signed out, open News & blogs; filter Blog | Posts visible without sign-in. Filter works | |
 | TC-26 | Submit feedback with no rating | Blocked: "Choose a rating from 1 to 5." | |
 | TC-27 | Submit valid feedback; as admin mark it reviewed | Appears in admin inbox. Status changes for the lawyer | |

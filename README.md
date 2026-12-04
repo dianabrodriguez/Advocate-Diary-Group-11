@@ -2,7 +2,7 @@
 
 ISM 3113 Systems Analysis & Design: final project, **Group 11**.
 
-A browser-based case workspace for attorneys in the United States, with a focus on Florida. Attorneys keep a diary of their cases (log book, hearing calendar, reminders and documents), go to the official federal and Florida e-filing portals, download model forms, look up landmark U.S. cases and federal rules, read news and blogs, and send feedback. An administrator keeps the shared content up to date and can add court notices and log updates to any case. Lawyers licensed outside the U.S. can also register.
+A browser-based case workspace for lawyers and advocates. Lawyers from any country can register; the legal resources currently cover India. Lawyers keep a diary of their cases (log book, hearing calendar, reminders and documents), go to the official e-filing portals, download model forms, look up landmark judgments and the main acts, read news and blogs, and send feedback. An administrator keeps the shared content up to date and can add court notices and log updates to any case.
 
 - **Live site:** https://dianabrodriguez.github.io/Advocate-Diary-Group-11/ *(confirm after enabling GitHub Pages)*
 - **Repository:** https://github.com/dianabrodriguez/Advocate-Diary-Group-11
@@ -17,7 +17,7 @@ A browser-based case workspace for attorneys in the United States, with a focus 
 | Lawyer | `demo.lawyer@example.com` | `Demo@123` |
 | Admin | `demo.admin@example.com` | `Admin@123` |
 
-These are fake demo accounts. You can also **Register** a new attorney account: choose the country where you are licensed (United States is first) and enter a bar number with at least one number, for example `FL-0555555`. Phone numbers need a country code, for example `+1 813 555 0199`.
+These are fake demo accounts. You can also **Register** a new lawyer account. Choose the country where you are licensed and enter a bar / licence number (3–30 letters and numbers with at least one number, for example `CARD-45821`). Phone numbers need a country code, for example `+1 809 555 0199`.
 
 3. To demonstrate auto-logout, open **Privacy & settings** and set the timeout to **1 minute**.
 4. **Privacy & settings → Reset to sample data** restores the original demo data.
@@ -32,10 +32,10 @@ These are fake demo accounts. You can also **Register** a new attorney account: 
 | Case detail | Log book entries, document upload and download (lawyer or admin), reminders (mark done or delete), share a summary. |
 | Log book | Every log entry across your cases, with search and a case filter. Admins can add updates to any case. |
 | Calendar | Month view of hearings, reminders and court notices. Admins can add court notices. |
-| File online | Links to the Florida Courts E-Filing Portal, federal CM/ECF, PACER, Supreme Court e-filing and the Hillsborough County Clerk. Asks for confirmation before leaving the site. |
-| Model forms | Preview and download U.S. templates (.txt): notice of appearance, civil complaint, motion to dismiss, affidavit, demand letter, motion to continue. |
-| Quick references / E-books | Searchable landmark U.S. court decisions. The U.S. Constitution, federal rules, Title 18 and the UCC, with summaries, key parts and links to the full text. |
-| Bar & judicial exams | NextGen UBE, legacy UBE, MPRE, the Florida Bar exam, and how U.S. judges are chosen. |
+| File online | Links to official e-filing and case-status portals. Asks for confirmation before leaving the site. |
+| Model forms | Preview and download templates (.txt). |
+| Quick references / E-books | Searchable landmark judgments. Summaries and key parts of the main acts, with links to India Code. |
+| Judicial exams | Information on the AIBE and the judicial service exams. |
 | Feedback | Validated form with a rating. Lawyers see their own feedback and its status. |
 | Admin panel | Add, edit and delete news, model forms, filing links, references, e-books and exams. Read feedback and mark it reviewed. View all cases and lawyers. |
 | Auto-save | Case, log book and feedback forms save a draft while you type and restore it if the page is closed or reloaded. |
@@ -45,12 +45,12 @@ These are fake demo accounts. You can also **Register** a new attorney account: 
 
 - **Storage:** all data is kept in this browser's `localStorage`. The deployment diagram calls for a MySQL server, which GitHub Pages cannot run. Data is **not shared** between browsers, devices or users.
 - **Sign-in is simulated.** Passwords are SHA-256 hashed in the browser, but this is not secure authentication.
-- **Lawyer verification is simulated.** Only the format of the bar number is checked (3–30 letters and numbers, at least one number, no duplicates within the same country). No state bar database is contacted.
+- **Lawyer verification is simulated.** Only the format of the bar / licence number is checked (3–30 letters and numbers, at least one number, no duplicates within the same country). No bar council or licensing database is contacted.
 - **Sharing a case** copies a text summary to the clipboard. Nothing is sent to anyone.
 - **File online** only links to the official portals. Nothing is submitted.
 - **Documents:** files over 1.5 MB are saved by name only, because browser storage is limited to about 5 MB. Files over 5 MB and program files (.exe, .bat, .js …) are rejected.
 - **Content:** news, blogs, references, forms and exam information are sample content written for the class demo. They are not legal advice.
-- **Scope:** the case was written for India; the team adapted it to the United States (see the decision record). All case functions are kept. Sample cases use real Florida and federal court names with fictional parties.
+- **Scope:** worldwide registration (interview NFR-03). Filing links, references, e-books and exam information currently cover India, the case's setting, and are labeled "India". Admins can add material for other countries.
 
 ## Project structure
 

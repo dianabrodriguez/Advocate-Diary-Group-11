@@ -318,7 +318,7 @@
         ['forms', 'Model forms', '⎙'],
         ['references', 'Quick references', '§'],
         ['books', 'E-books', '❐'],
-        ['exams', 'Bar & judicial exams', '✦'],
+        ['exams', 'Judicial exams', '✦'],
         ['news', 'News & blogs', '✉']
       ]],
       ['Account', [
@@ -350,9 +350,9 @@
             ${count ? `<span class="count">${count()}</span>` : ''}
           </a>`).join('')}
       </div>`).join('');
-    const initials = user.name.replace(/^(Adv|Atty)\.\s*/, '').split(' ').map(w => w[0]).slice(0, 2).join('');
+    const initials = user.name.replace(/^Adv\.\s*/, '').split(' ').map(w => w[0]).slice(0, 2).join('');
     $('#user-badge').innerHTML = `<span class="avatar" aria-hidden="true">${esc(initials)}</span>
-      <span class="user-text"><strong>${esc(user.name)}</strong><small>${user.role === 'admin' ? 'Administrator' : 'Attorney · Bar no. ' + esc(user.enrollment)}</small></span>`;
+      <span class="user-text"><strong>${esc(user.name)}</strong><small>${user.role === 'admin' ? 'Administrator' : 'Advocate · ' + esc(user.country ? user.country + ' · ' : '') + esc(user.enrollment)}</small></span>`;
   }
 
   async function render() {
@@ -464,7 +464,7 @@
             <h1>Your cases, in good order.</h1>
             <p class="lead">Case files, hearing notes and legal references kept together in one private workspace.</p>
             <blockquote class="pull">“Clear records make room for clearer thinking.”</blockquote>
-            <p class="tagline">A workspace for attorneys in the United States</p>
+            <p class="tagline">A workspace for advocates in India</p>
             <div class="demo-box">
               <p class="eyebrow">Try the demo</p>
               <dl class="demo-creds">
@@ -476,7 +476,7 @@
           </div>
           <div class="hero-side">
             ${user ? `<div class="card auth-card">
-                <p class="eyebrow">Attorney workspace</p>
+                <p class="eyebrow">Advocate workspace</p>
                 <h2 class="auth-title">Welcome back, ${esc(user.name)}</h2>
                 <p class="muted">You are signed in.</p>
                 <a class="btn btn-block" href="#/">Open my workspace →</a>
@@ -491,9 +491,9 @@
               ['▤', 'Keep a case diary', 'Add civil and criminal cases, upload documents and keep a dated log book.', 'cases'],
               ['▦', 'Never miss a hearing', 'Hearing dates and reminders appear on your calendar automatically.', 'calendar'],
               ['↗', 'File online', 'Go straight to the official e-filing portals.', 'filing'],
-              ['⎙', 'Model forms', 'Download common templates such as a notice of appearance or an affidavit.', 'forms'],
-              ['§', 'Quick references & e-books', 'Search landmark U.S. cases and read the key parts of the Constitution and federal rules.', 'references'],
-              ['✦', 'Bar & judicial exams', 'Find information on the NextGen UBE, MPRE and the Florida Bar exam.', 'exams']
+              ['⎙', 'Model forms', 'Download common templates such as a vakalatnama or affidavit.', 'forms'],
+              ['§', 'Quick references & e-books', 'Search landmark judgments and read the key parts of the main acts.', 'references'],
+              ['✦', 'Judicial exams', 'Find information on the AIBE and judicial service exams.', 'exams']
             ].map(([i, t, d, r]) => `<a class="feature card" href="#/${r}"><span class="feature-icon" aria-hidden="true">${i}</span><h3>${t}</h3><p>${d}</p></a>`).join('')}
           </div>
         </section>
@@ -537,7 +537,7 @@
       }
       view.innerHTML = `
         <div class="page-head">
-          <div><h1>News &amp; blogs</h1><p class="muted">Updates for attorneys. Open to everyone, no sign-in needed. <span class="tag tag-sim">Sample content</span></p></div>
+          <div><h1>News &amp; blogs</h1><p class="muted">Updates for advocates. Open to everyone, no sign-in needed. <span class="tag tag-sim">Sample content</span></p></div>
         </div>
         <div class="toolbar">
           <div class="chips" role="group" aria-label="Filter by type">
@@ -564,7 +564,7 @@
   function loginPanelHTML(headingTag = 'h1') {
     return `
       <form class="card auth-card login-form" novalidate>
-        <div class="auth-top"><p class="eyebrow">Attorney workspace</p><span class="auth-mark" aria-hidden="true">✳</span></div>
+        <div class="auth-top"><p class="eyebrow">Advocate workspace</p><span class="auth-mark" aria-hidden="true">✳</span></div>
         <${headingTag} class="auth-title">Welcome back</${headingTag}>
         <p class="muted">Sign in to your case workspace.</p>
         <div class="form-alert" role="alert" hidden></div>
@@ -576,7 +576,7 @@
           <button type="button" class="btn btn-sm btn-ghost" data-demo="lawyer">Fill lawyer</button>
           <button type="button" class="btn btn-sm btn-ghost" data-demo="admin">Fill admin</button>
         </div>
-        <p class="small">New here? <a href="#/register">Register as an attorney</a></p>
+        <p class="small">New here? <a href="#/register">Register as an advocate</a></p>
         <p class="notice small"><strong>Your workspace.</strong> Case records and notes are saved in this browser.
           <span class="tag tag-sim">Simulated sign-in</span> It only checks accounts saved here and is not a secure login.
           <a href="#/privacy">Privacy &amp; data information</a></p>
@@ -634,7 +634,7 @@
   const ENROLL_RE = /^[A-Z0-9][A-Z0-9\/.\-\s]{1,28}[A-Z0-9]$/;
   // International phone: optional +, then 7–15 digits (spaces, dashes, dots and brackets allowed)
   const PHONE_RE = /^\+?[\d\s().-]{7,20}$/;
-  const COUNTRIES = ['United States', 'Australia', 'Bangladesh', 'Canada', 'Dominican Republic', 'India', 'Ireland', 'Kenya', 'Malaysia', 'Mexico', 'New Zealand', 'Nigeria', 'Pakistan', 'Philippines', 'Singapore', 'South Africa', 'Sri Lanka', 'United Arab Emirates', 'United Kingdom', 'Other'];
+  const COUNTRIES = ['India', 'Australia', 'Bangladesh', 'Canada', 'Dominican Republic', 'Ireland', 'Kenya', 'Malaysia', 'Mexico', 'New Zealand', 'Nigeria', 'Pakistan', 'Philippines', 'Singapore', 'South Africa', 'Sri Lanka', 'United Arab Emirates', 'United Kingdom', 'United States', 'Other'];
 
   route('register', {
     title: 'Register',
@@ -643,22 +643,22 @@
       view.innerHTML = `
         <div class="auth-wrap">
           <form class="card auth-card wide-card" id="reg-form" novalidate>
-            <p class="eyebrow">Attorneys only</p>
+            <p class="eyebrow">Advocates only</p>
             <h1>Create your workspace</h1>
-            <p class="muted">The platform is only for licensed attorneys, so we check your bar number. It is built for U.S. attorneys, and lawyers licensed in other countries can also register.</p>
+            <p class="muted">The platform is only for licensed advocates, so we check your bar enrollment number. It is built for advocates in India, and lawyers licensed in other countries can also register.</p>
             <div class="form-alert" role="alert" hidden></div>
             <div class="grid-2">
               ${field({ name: 'name', label: 'Full name', required: true, attrs: 'autocomplete="name"' })}
               ${field({ name: 'email', label: 'Email', type: 'email', required: true, attrs: 'autocomplete="email"' })}
-              ${field({ name: 'phone', label: 'Mobile number', type: 'tel', required: true, hint: 'Include your country code, e.g. +1 813 555 0142', attrs: 'autocomplete="tel"' })}
+              ${field({ name: 'phone', label: 'Mobile number', type: 'tel', required: true, hint: 'Include your country code, e.g. +91 98100 12345', attrs: 'autocomplete="tel"' })}
               ${field({ name: 'country', label: 'Country where you are licensed', type: 'select', required: true, options: COUNTRIES })}
-              ${field({ name: 'enrollment', label: 'Bar number', required: true, hint: 'Your state bar number, e.g. FL-0123456 or 123456' })}
+              ${field({ name: 'enrollment', label: 'Bar / licence number', required: true, hint: 'From your State Bar Council (e.g. D/1234/2015), or your licence number if outside India' })}
               ${field({ name: 'address', label: 'Office address', required: true, full: true, attrs: 'autocomplete="street-address"' })}
               ${field({ name: 'password', label: 'Password', type: 'password', required: true, hint: 'At least 8 characters, with a letter and a number', attrs: 'autocomplete="new-password"' })}
               ${field({ name: 'confirm', label: 'Confirm password', type: 'password', required: true, attrs: 'autocomplete="new-password"' })}
             </div>
             <div class="field check">
-              <label><input type="checkbox" name="declare"> I confirm I am an attorney licensed to practice law in the country I selected.</label>
+              <label><input type="checkbox" name="declare"> I confirm I am a lawyer or advocate licensed to practise in the country I selected.</label>
               <small class="field-error" data-for="declare"></small>
             </div>
             <div class="field check">
@@ -668,7 +668,7 @@
             <div id="verify-steps" class="verify-steps" hidden aria-live="polite"></div>
             <button class="btn btn-block" type="submit">Verify &amp; register</button>
             <p class="small">Already registered? <a href="#/login">Sign in</a></p>
-            <p class="notice"><span class="tag tag-sim">Simulated</span> Verification only checks the format of the bar number. No state bar database is contacted.</p>
+            <p class="notice"><span class="tag tag-sim">Simulated</span> Verification only checks the format of the bar / licence number. No bar council or licensing database is contacted.</p>
           </form>
         </div>`;
       const form = $('#reg-form');
@@ -685,13 +685,13 @@
         if (!v('country')) errors.country = 'Choose the country where you are licensed.';
         if (v('address').length < 5) errors.address = 'Enter your office address.';
         const enrol = v('enrollment').toUpperCase();
-        if (!enrol) errors.enrollment = 'Enter your bar number.';
+        if (!enrol) errors.enrollment = 'Enter your bar / licence number.';
         else if (!ENROLL_RE.test(enrol) || !/\d/.test(enrol)) errors.enrollment = 'Use 3–30 letters and numbers (/, - and . allowed), including at least one number.';
-        else if (users.some(u => (u.enrollment || '').toUpperCase() === enrol && (u.country || 'United States') === v('country'))) errors.enrollment = 'This bar number is already registered for that country.';
+        else if (users.some(u => (u.enrollment || '').toUpperCase() === enrol && (u.country || 'India') === v('country'))) errors.enrollment = 'This licence number is already registered for that country.';
         const pw = form.password.value;
         if (pw.length < 8 || !/[A-Za-z]/.test(pw) || !/\d/.test(pw)) errors.password = 'Use at least 8 characters with a letter and a number.';
         if (form.confirm.value !== pw) errors.confirm = 'Passwords do not match.';
-        if (!form.declare.checked) errors.declare = 'Only licensed attorneys can register.';
+        if (!form.declare.checked) errors.declare = 'Only enrolled advocates can register.';
         if (!form.privacy.checked) errors.privacy = 'Please confirm you have read the privacy information.';
         const steps = $('#verify-steps');
         if (!showErrors(form, errors)) {
@@ -706,12 +706,12 @@
         btn.disabled = true;
         steps.hidden = false;
         steps.innerHTML = '';
-        for (const s of ['Checking bar number format…', 'Checking it is not already registered…', 'Verified (simulated)']) {
+        for (const s of ['Checking licence number format…', 'Checking it is not already registered…', 'Verified (simulated)']) {
           steps.insertAdjacentHTML('beforeend', `<p class="step ok">✓ ${s}</p>`);
           await new Promise(r => setTimeout(r, 350));
         }
         const user = {
-          id: uid('L'), role: 'lawyer', name: v('name'),
+          id: uid('L'), role: 'lawyer', name: v('name').startsWith('Adv.') ? v('name') : 'Adv. ' + v('name'),
           address: v('address'), phone: v('phone'), email: v('email'), country: v('country'), enrollment: enrol,
           verified: true, passwordHash: await hash(pw), createdAt: todayISO()
         };
@@ -722,7 +722,7 @@
           return;
         }
         await login(user.email, pw);
-        toast('Registration complete. Your bar number was verified (simulated).');
+        toast('Registration complete. Your licence number was verified (simulated).');
         go('dashboard');
       });
     }
@@ -754,7 +754,7 @@
       view.innerHTML = `
         <div class="page-head">
           <div><p class="eyebrow">${new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-          <h1>${greet}, ${esc(user.name.replace(/^(Adv|Atty)\.\s*/, '').split(' ')[0])}</h1></div>
+          <h1>${greet}, ${esc(user.name.replace(/^Adv\.\s*/, '').split(' ')[0])}</h1></div>
           <div class="actions"><a class="btn" href="#/cases/new">+ Add case</a><a class="btn btn-ghost" href="#/logbook">Write log entry</a></div>
         </div>
         <div class="stats">
@@ -801,8 +801,8 @@
             <h2>What is simulated</h2>
             <ul>
               <li><strong>Sign-in</strong> checks accounts saved in this browser. Passwords are hashed, but this is not a secure login.</li>
-              <li><strong>Attorney verification</strong> checks only the bar number's format. No state bar records are contacted.</li>
-              <li><strong>Resources</strong> (filing links, model forms, references, e-books, exams) cover the United States, with a focus on Florida. Administrators can add more.</li>
+              <li><strong>Lawyer verification</strong> checks only the bar / licence number's format. No bar council or licensing records are contacted.</li>
+              <li><strong>Resources</strong> (filing links, model forms, references, e-books, exams) cover India, as in the case. Administrators can add material for other countries.</li>
               <li><strong>Database:</strong> the design calls for a MySQL server. Browser storage stands in for it here.</li>
               <li><strong>Sharing a case</strong> copies a summary to your clipboard. Nothing is sent to anyone.</li>
               <li><strong>File online</strong> opens the official portals in a new tab. Nothing is submitted for you.</li>

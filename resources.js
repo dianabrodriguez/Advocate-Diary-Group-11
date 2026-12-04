@@ -33,7 +33,7 @@
       const links = Store.get('links');
       view.innerHTML = `
         <div class="page-head"><div><h1>File online</h1>
-          <p class="muted">Go straight to the official federal and Florida e-filing and court-records portals. <span class="tag">United States</span></p></div></div>
+          <p class="muted">Go straight to the official e-filing and case-status portals. <span class="tag">India</span></p></div></div>
         <p class="notice"><span class="tag tag-sim">Link only</span> These are links to official government websites. Advocate Diary does not connect to them or submit anything for you.</p>
         ${links.length ? `<div class="link-grid">${links.map(l => `
           <article class="card link-card">
@@ -66,8 +66,8 @@
       const cats = ['All', ...new Set(forms.map(f => f.category))];
       view.innerHTML = `
         <div class="page-head"><div><h1>Model forms</h1>
-          <p class="muted">Common U.S. formats to start from. Preview a form, then download it as a text file. <span class="tag">United States</span></p></div></div>
-        <p class="notice"><span class="tag tag-sim">Demo templates</span> These are sample formats for the class demo. Always check your court's rules and local requirements.</p>
+          <p class="muted">Common Indian court formats to start from. Preview a form, then download it as a text file. <span class="tag">India</span></p></div></div>
+        <p class="notice"><span class="tag tag-sim">Demo templates</span> These are sample formats for the class demo. Always check the court's current format.</p>
         <div class="toolbar">
           <input type="search" id="form-q" placeholder="Search forms" aria-label="Search forms">
           ${chips(cats, 'cat')}
@@ -115,15 +115,15 @@
       const cats = ['All', ...new Set(refs.map(r => r.category))];
       view.innerHTML = `
         <div class="page-head"><div><h1>Quick references</h1>
-          <p class="muted">Landmark U.S. court decisions to refer to quickly. Search by name, topic or year. <span class="tag">United States</span></p></div>
+          <p class="muted">Landmark judgments to refer to quickly. Search by name, topic or year. <span class="tag">India</span></p></div>
           <div class="actions"><a class="btn btn-ghost" href="#/books">E-books →</a></div></div>
         <div class="toolbar">
-          <input type="search" id="ref-q" placeholder="e.g. arrest, negligence, 1966" aria-label="Search references">
+          <input type="search" id="ref-q" placeholder="e.g. arrest, privacy, 1997" aria-label="Search references">
           ${chips(cats, 'cat')}
         </div>
         <p class="muted small" id="ref-count" aria-live="polite"></p>
         <div id="ref-list" class="ref-list"></div>
-        <p class="muted small">Summaries are short study notes for the class demo. Read the full opinion before relying on it.</p>`;
+        <p class="muted small">Summaries are short study notes for the class demo. Read the full judgment before relying on it.</p>`;
       let cat = 'All';
       const draw = () => {
         const q = $('#ref-q').value.trim().toLowerCase();
@@ -157,7 +157,7 @@
       const books = Store.get('books');
       view.innerHTML = `
         <div class="page-head"><div><h1>E-books</h1>
-          <p class="muted">The main U.S. constitutional texts, federal rules and codes, with a summary, their key parts, and a link to the full text. <span class="tag">United States</span> <span class="tag tag-sim">Study notes</span></p></div>
+          <p class="muted">The main acts, with a summary, their key parts, and a link to the official text. <span class="tag">India</span> <span class="tag tag-sim">Study notes</span></p></div>
           <div class="actions"><a class="btn btn-ghost" href="#/references">← Quick references</a></div></div>
         ${books.length ? `<div class="book-grid">${books.map(b => `
           <article class="card book">
@@ -177,14 +177,14 @@
 
   /* ---------------- Judicial exams (problem statement) ---------------- */
   App.route('exams', {
-    title: 'Bar & judicial exams',
+    title: 'Judicial exams',
     auth: 'lawyer',
     render(view) {
       const exams = Store.get('exams');
       view.innerHTML = `
-        <div class="page-head"><div><h1>Bar &amp; judicial exams</h1>
-          <p class="muted">Bar exams for lawyers, and how judges are chosen. <span class="tag">United States</span></p></div></div>
-        <p class="notice"><span class="tag tag-sim">General information</span> Dates and eligibility rules change. Always check the official bar examiners' website.</p>
+        <div class="page-head"><div><h1>Judicial exams</h1>
+          <p class="muted">Exams for advocates and for entry into the judiciary. <span class="tag">India</span></p></div></div>
+        <p class="notice"><span class="tag tag-sim">General information</span> Dates and eligibility rules change. Always read the official notification.</p>
         ${exams.map(x => `
           <article class="card exam">
             <h2>${esc(x.name)}</h2>
@@ -296,7 +296,7 @@
       label: 'Quick references', singular: 'reference', primary: 'title', secondary: r => `${r.year} · ${r.category}`,
       fields: [
         { name: 'title', label: 'Case name', required: true, min: 5, full: true },
-        { name: 'year', label: 'Year', type: 'number', required: true, attrs: 'min="1700" step="1"' },
+        { name: 'year', label: 'Year', type: 'number', required: true, attrs: 'min="1860" step="1"' },
         { name: 'category', label: 'Category', type: 'select', options: ['Constitutional', 'Criminal', 'Civil', 'Family'], required: true },
         { name: 'court', label: 'Court', required: true, min: 3 },
         { name: 'tags', label: 'Topics (comma separated)' },
@@ -307,7 +307,7 @@
       label: 'E-books', singular: 'e-book', primary: 'title', secondary: b => `${b.year} · ${b.category}`,
       fields: [
         { name: 'title', label: 'Title', required: true, min: 3, full: true },
-        { name: 'year', label: 'Year', type: 'number', required: true, attrs: 'min="1700" step="1"' },
+        { name: 'year', label: 'Year', type: 'number', required: true, attrs: 'min="1800" step="1"' },
         { name: 'category', label: 'Category', type: 'select', options: ['Constitutional', 'Criminal', 'Civil', 'Family'], required: true },
         { name: 'url', label: 'Link to official text', type: 'url', hint: 'Optional. Must start with https://' },
         { name: 'summary', label: 'Summary', type: 'textarea', required: true, min: 10, full: true },
@@ -377,10 +377,10 @@
   function adminCases(body) {
     const cases = Store.get('cases').sort((a, b) => (a.nextHearing || '9999').localeCompare(b.nextHearing || '9999'));
     body.innerHTML = cases.length ? `<table class="table card">
-      <thead><tr><th>Case</th><th>Attorney</th><th>Type</th><th>Status</th><th>Next hearing</th></tr></thead>
+      <thead><tr><th>Case</th><th>Advocate</th><th>Type</th><th>Status</th><th>Next hearing</th></tr></thead>
       <tbody>${cases.map(c => `<tr>
         <td data-label="Case"><a href="#/case/${encodeURIComponent(c.caseId)}">${esc(c.caseNum)}</a><br><small>${esc(c.title)}</small></td>
-        <td data-label="Attorney">${esc(lawyerName(c.lawyerId))}</td>
+        <td data-label="Advocate">${esc(lawyerName(c.lawyerId))}</td>
         <td data-label="Type">${esc(c.caseType)} · ${esc(c.subType)}</td>
         <td data-label="Status">${esc(c.status)}</td>
         <td data-label="Next hearing">${fmtDate(c.nextHearing)}</td></tr>`).join('')}</tbody></table>`
@@ -390,9 +390,9 @@
   function adminLawyers(body) {
     const users = Store.get('users').filter(u => u.role === 'lawyer');
     const cases = Store.get('cases');
-    body.innerHTML = `<p class="notice"><span class="tag tag-sim">Simulated</span> "Verified" means the bar number passed the format check at registration.</p>
+    body.innerHTML = `<p class="notice"><span class="tag tag-sim">Simulated</span> "Verified" means the bar / licence number passed the format check at registration.</p>
       <table class="table card">
-      <thead><tr><th>Name</th><th>Email</th><th>Country</th><th>Bar no.</th><th>Status</th><th>Cases</th><th>Joined</th></tr></thead>
+      <thead><tr><th>Name</th><th>Email</th><th>Country</th><th>Bar / licence no.</th><th>Status</th><th>Cases</th><th>Joined</th></tr></thead>
       <tbody>${users.map(u => `<tr>
         <td data-label="Name">${esc(u.name)}</td><td data-label="Email">${esc(u.email)}</td>
         <td data-label="Country">${esc(u.country || '—')}</td>
@@ -495,7 +495,7 @@
           if (f.required && !val) errors[f.name] = `${f.label} is required.`;
           else if (f.min && val && val.length < f.min) errors[f.name] = `${f.label} needs at least ${f.min} characters.`;
           else if (f.type === 'url' && val && !/^https:\/\/[^\s.]+\.[^\s]+$/i.test(val)) errors[f.name] = 'Enter a full web address starting with https://';
-          else if (f.type === 'number' && val && (!Number.isInteger(Number(val)) || Number(val) > new Date().getFullYear() || Number(val) < 1700)) errors[f.name] = `Enter a year between 1700 and ${new Date().getFullYear()}.`;
+          else if (f.type === 'number' && val && (!Number.isInteger(Number(val)) || Number(val) > new Date().getFullYear() || Number(val) < 1800)) errors[f.name] = `Enter a year between 1800 and ${new Date().getFullYear()}.`;
         });
         if (!showErrors(form, errors)) return;
         const all = Store.get(key);
