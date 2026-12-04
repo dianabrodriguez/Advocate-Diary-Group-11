@@ -11,11 +11,11 @@
           showErrors, clearErrors, field, autosave, restoreDraft, clearDraft, casesFor, lawyerName, go } = App;
 
   const SUBTYPES = {
-    Civil: ['Property', 'Contract', 'Family', 'Consumer', 'Writ', 'Recovery', 'Other civil'],
-    Criminal: ['Bail', 'Trial', 'Cheque dishonour', 'Appeal', 'Quashing', 'Other criminal']
+    Civil: ['Property', 'Contract', 'Family', 'Consumer', 'Personal injury', 'Employment', 'Civil rights', 'Other civil'],
+    Criminal: ['Pretrial release', 'Trial', 'Fraud', 'Plea negotiation', 'Appeal', 'Post-conviction', 'Other criminal']
   };
   const STATUSES = ['Open', 'Adjourned', 'Disposed', 'Closed'];
-  const CASE_NUM_RE = /^[A-Za-z0-9()\/.\-\s]{3,40}$/;
+  const CASE_NUM_RE = /^[A-Za-z0-9()\/.:\-\s]{3,40}$/;
   const BLOCKED_EXT = ['exe', 'bat', 'cmd', 'sh', 'msi', 'com', 'scr', 'js', 'vbs'];
   const MAX_FILE = 5 * 1024 * 1024;      // reject above 5 MB
   const MAX_STORED = 1.5 * 1024 * 1024;  // keep file contents only up to 1.5 MB (browser storage is small)
@@ -138,8 +138,8 @@
         <h3 class="form-step">2. Case details</h3>
         <div class="grid-2">
           ${field({ name: 'subType', label: 'Category', type: 'select', required: true, options: SUBTYPES[c.caseType] || [], value: c.subType, hint: 'Choose the case type first' })}
-          ${field({ name: 'caseNum', label: 'Case number', required: true, value: c.caseNum, hint: 'Letters and numbers, e.g. CS(OS) 245/2026' })}
-          ${field({ name: 'title', label: 'Case title', required: true, value: c.title, hint: 'e.g. Mehra v. Kapoor Builders' })}
+          ${field({ name: 'caseNum', label: 'Case number', required: true, value: c.caseNum, hint: 'e.g. 8:26-cv-01234 or 26-CA-001245' })}
+          ${field({ name: 'title', label: 'Case title', required: true, value: c.title, hint: 'e.g. Harris v. Bayview Homes LLC' })}
           ${field({ name: 'client', label: 'Client name', required: true, value: c.client })}
           ${field({ name: 'court', label: 'Court', required: true, value: c.court, full: true })}
           ${field({ name: 'caseDate', label: 'Filing date', type: 'date', required: true, value: c.caseDate, attrs: `max="${todayISO()}"` })}
@@ -188,7 +188,7 @@
       if (!form.caseType.value) errors.caseType = 'Choose Civil or Criminal.';
       if (!v('subType')) errors.subType = 'Choose a category.';
       if (!v('caseNum')) errors.caseNum = 'Enter the case number.';
-      else if (!CASE_NUM_RE.test(v('caseNum')) || !/\d/.test(v('caseNum'))) errors.caseNum = 'Use 3–40 letters, numbers, spaces or ( ) / - . and include at least one number.';
+      else if (!CASE_NUM_RE.test(v('caseNum')) || !/\d/.test(v('caseNum'))) errors.caseNum = 'Use 3–40 letters, numbers, spaces or ( ) / - . : and include at least one number.';
       else if (all.some(x => x.lawyerId === user.id && x.caseNum.toLowerCase() === v('caseNum').toLowerCase() && x.caseId !== c.caseId))
         errors.caseNum = 'You already have a case with this number.';
       if (v('title').length < 3) errors.title = 'Enter a case title (at least 3 characters).';
@@ -235,7 +235,7 @@
             <a class="back" href="${isOwner ? '#/cases' : '#/admin/cases'}">← ${isOwner ? 'My cases' : 'All cases'}</a>
             <p class="meta">${typeTag(c)} ${esc(c.subType)} · ${esc(c.caseNum)} ${statusTag(c.status)}</p>
             <h1>${esc(c.title)}</h1>
-            ${!isOwner ? `<p class="muted">Advocate: ${esc(lawyerName(c.lawyerId))}</p>` : ''}
+            ${!isOwner ? `<p class="muted">Attorney: ${esc(lawyerName(c.lawyerId))}</p>` : ''}
           </div>
           <div class="actions">
             ${isOwner ? `<a class="btn btn-ghost" href="#/cases/edit/${encodeURIComponent(c.caseId)}">Edit</a>
@@ -575,7 +575,7 @@
 
       view.innerHTML = `
         <div class="page-head"><div><h1>Calendar</h1>
-          <p class="muted">${isAdmin ? 'Hearings and reminders across all advocates. Add court notices below.' : 'Hearing dates, reminders and court notices for your cases.'}</p></div></div>
+          <p class="muted">${isAdmin ? 'Hearings and reminders across all attorneys. Add court notices below.' : 'Hearing dates, reminders and court notices for your cases.'}</p></div></div>
         <div class="cal-layout">
           <section class="card cal-card">
             <div class="cal-head">
@@ -661,7 +661,7 @@
           const all = Store.get('events');
           all.push({ id: uid('E'), caseId: form.caseId.value, date: form.date.value, title: form.elements.title.value.trim(), createdBy: user.name });
           Store.set('events', all);
-          toast('Court notice added. The advocate will see it on their calendar.');
+          toast('Court notice added. The attorney will see it on their calendar.');
           const d = new Date(form.date.value + 'T00:00:00');
           calMonth = new Date(d.getFullYear(), d.getMonth(), 1);
           selected = form.date.value;

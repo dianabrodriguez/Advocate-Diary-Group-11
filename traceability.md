@@ -16,8 +16,8 @@
 | 9 | Set reminders → Update calendar (use case, activity 2) | — | Calendar nav item | Reminders per case, past dates blocked. Shown on calendar and overview. Mark done | Implemented | TC-15, TC-16 |
 | 10 | Update logs (Admin) / View logs | FR-05 | "Digital diary" nav item | Log book page (all cases) + log tab on each case. Admin can add updates to any case | Implemented | TC-17 |
 | 11 | Update calendar (Admin) | — | Calendar nav item | Month calendar. Admin adds court notices that appear on the lawyer's calendar | Implemented | TC-18 |
-| 12 | Filing online → Display links → Redirect to respective page | — | — | File online page. Confirmation, then opens the official portal in a new tab. Pop-up blocked message | Simulated (link only, no integration) | TC-19 |
-| 13 | Download model forms → Display forms → Download | — | — | Search and filter forms, preview, download .txt | Implemented (demo templates) | TC-20 |
+| 12 | Filing online → Display links → Redirect to respective page | — | — | File online page (Florida Courts E-Filing Portal, CM/ECF, PACER, Supreme Court, Hillsborough Clerk). Confirmation, then opens the official portal in a new tab. Pop-up blocked message | Simulated (link only, no integration) | TC-19 |
+| 13 | Download model forms → Display forms → Download | — | — | U.S. forms: search and filter, preview, download .txt | Implemented (demo templates) | TC-20 |
 | 14 | Reference → Quick references | FR-03, BR-04, NFR-01 | "Case library" nav item | Searchable, filterable list of landmark U.S. court decisions with an empty state | Implemented (sample content) | TC-21, TC-22 |
 | 15 | Reference → Books (problem statement: detailed information about laws) | BR-06 | "Legal resources" nav item | E-books page (U.S. Constitution, federal rules, Title 18, UCC) with summaries, key parts and links to the full text. Admin can edit the key parts | Implemented | TC-23 |
 | 16 | Judicial exam information (problem statement) | — | — | Bar & judicial exams page (NextGen UBE, UBE, MPRE, Florida Bar exam, becoming a judge) | Implemented (general info) | TC-24 |
@@ -29,6 +29,6 @@
 | 22 | Privacy disclosure | SR-03 | "Privacy & data information" link | Privacy & settings page, demo banner on every page | Implemented | TC-31 |
 | 23 | Responsive web app | NFR-05, IR-01, IR-02, C-03 | Responsive meta tag | Layout tested at 1440 px and 390 px. Sidebar becomes a slide-out menu | Implemented | TC-32 |
 | 24 | MySQL data store (deployment 11.8) | DR-02, DR-03 | "Saved in this browser" notice | Browser localStorage stands in for the database | Simulated | TC-33 |
-| 25 | Available worldwide | NFR-03, IR-01 | "For advocates in India" tagline | Lawyers from any country can register (country list, international phone numbers, any bar / licence format). India-specific resources are labeled "Currently: India" | Implemented | TC-01, TC-02 |
+| 25 | Available worldwide / jurisdiction | NFR-03, IR-01, C-02 | "For advocates in India" tagline | Built for U.S. attorneys (U.S. courts, forms, filing portals, references, exams). Lawyers licensed in other countries can still register (country list, international phone numbers) | Implemented (adapted; see decision record) | TC-01, TC-02 |
 | 26 | Real lawyer verification / secure accounts | FR-06, Q-02 | — | Needs a server and each country's bar / licensing data | Deferred | — |
 | 27 | Shared data between users | Q-04 | — | Needs a server database | Deferred | — |
