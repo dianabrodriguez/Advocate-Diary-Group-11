@@ -1,6 +1,6 @@
 /* =====================================================================
    Advocate Diary — styles                                  (Person 1)
-   Visual identity kept from the paired group's Lawyer prototype:
+   Visual identity kept from the paired group's Vidhitack prototype:
    deep green (#17251f), warm paper background, serif headings.
    ===================================================================== */
 :root {
@@ -435,4 +435,35 @@ select:disabled { background: #f1efe9; color: var(--muted); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* =====================================================================
+   Additions: prototype sign-in panel on home, About page, e-book parts
+   ===================================================================== */
+.hero-side .auth-card { max-width: none; }
+.auth-top { display: flex; justify-content: space-between; align-items: center; }
+.auth-mark { color: var(--gold); font-size: 1.3rem; }
+.auth-title { font-size: 1.6rem; }
+.tagline { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-top: 18px; }
+.demo-box { margin-top: 22px; padding: 14px 16px; border: 1px dashed #cfc8b6; border-radius: var(--radius); background: var(--card); max-width: 520px; }
+.demo-box .demo-creds { margin: 6px 0 8px; }
+.demo-box .demo-creds dt { color: var(--ink); }
+.demo-box .demo-creds code { background: var(--paper); }
+.demo-box p:last-child { margin: 0; }
+a.feature { text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+a.feature:hover { border-color: var(--green); transform: translateY(-2px); color: inherit; }
+.chip-count { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 2px; border-radius: 999px; background: var(--paper); color: var(--muted); font-size: .75rem; }
+.chip.on .chip-count { background: rgba(255, 255, 255, .18); color: #fff; }
+.key-parts { margin: 4px 0 10px; }
+.key-parts summary { cursor: pointer; color: var(--green); font-weight: 500; font-size: .9rem; }
+.key-parts ul { margin: 8px 0 0; padding-left: 1.2em; font-size: .9rem; }
+.key-parts li { margin-bottom: 4px; }
+.table-wrap { overflow-x: auto; }
+.decision-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 10px 0 12px; }
+.decision { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--paper); }
+.decision h3 { margin-top: 8px; }
+.decision p { font-size: .9rem; }
+.decision p:last-child { margin: 0; }
+@media (max-width: 900px) {
+  .decision-grid { grid-template-columns: 1fr; }
 }

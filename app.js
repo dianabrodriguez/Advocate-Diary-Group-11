@@ -23,7 +23,7 @@
     if (!isoDate) return '—';
     const d = new Date(isoDate + 'T00:00:00');
     if (isNaN(d)) return isoDate;
-    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
   }
   function daysUntil(isoDate) {
     const a = new Date(todayISO() + 'T00:00:00');
@@ -352,7 +352,7 @@
       </div>`).join('');
     const initials = user.name.replace(/^Adv\.\s*/, '').split(' ').map(w => w[0]).slice(0, 2).join('');
     $('#user-badge').innerHTML = `<span class="avatar" aria-hidden="true">${esc(initials)}</span>
-      <span class="user-text"><strong>${esc(user.name)}</strong><small>${user.role === 'admin' ? 'Administrator' : 'Advocate · ' + esc(user.enrollment)}</small></span>`;
+      <span class="user-text"><strong>${esc(user.name)}</strong><small>${user.role === 'admin' ? 'Administrator' : 'Advocate · ' + esc(user.country ? user.country + ' · ' : '') + esc(user.enrollment)}</small></span>`;
   }
 
   async function render() {
@@ -452,7 +452,7 @@
      PAGES owned by Person 1
      ====================================================================== */
 
-  /* ---- Public home (prototype landing page, retained) ---- */
+  /* ---- Public home: prototype landing page retained (hero + sign-in panel side by side) ---- */
   route('home', {
     title: 'Home',
     render(view, _p, user) {
@@ -462,22 +462,25 @@
           <div class="hero-copy">
             <p class="eyebrow">A considered space for your practice</p>
             <h1>Your cases, in good order.</h1>
-            <p class="lead">Case files, hearing notes, reminders and legal references kept together in one private workspace for advocates in large cities.</p>
-            <div class="actions">
-              ${user ? `<a class="btn" href="#/">Open my workspace</a>`
-                     : `<a class="btn" href="#/login">Sign in</a><a class="btn btn-ghost" href="#/register">Register as an advocate</a>`}
-            </div>
+            <p class="lead">Case files, hearing notes and legal references kept together in one private workspace.</p>
             <blockquote class="pull">“Clear records make room for clearer thinking.”</blockquote>
+            <p class="tagline">A workspace for advocates, anywhere</p>
+            <div class="demo-box">
+              <p class="eyebrow">Try the demo</p>
+              <dl class="demo-creds">
+                <dt>Lawyer</dt><dd>${esc(DEMO_ACCOUNTS.lawyer.email)} · <code>${esc(DEMO_ACCOUNTS.lawyer.password)}</code></dd>
+                <dt>Admin</dt><dd>${esc(DEMO_ACCOUNTS.admin.email)} · <code>${esc(DEMO_ACCOUNTS.admin.password)}</code></dd>
+              </dl>
+              <p class="small muted">Fake sample accounts. Everything is saved only in this browser.</p>
+            </div>
           </div>
-          <div class="hero-card card">
-            <p class="eyebrow">Try the demo</p>
-            <h2>Two sample accounts</h2>
-            <p class="muted">Use these fake accounts to explore. Everything is saved only in this browser.</p>
-            <dl class="demo-creds">
-              <dt>Lawyer</dt><dd>${esc(DEMO_ACCOUNTS.lawyer.email)}<br><code>${esc(DEMO_ACCOUNTS.lawyer.password)}</code></dd>
-              <dt>Admin</dt><dd>${esc(DEMO_ACCOUNTS.admin.email)}<br><code>${esc(DEMO_ACCOUNTS.admin.password)}</code></dd>
-            </dl>
-            <a class="btn btn-sm" href="#/login">Go to sign in →</a>
+          <div class="hero-side">
+            ${user ? `<div class="card auth-card">
+                <p class="eyebrow">Advocate workspace</p>
+                <h2 class="auth-title">Welcome back, ${esc(user.name)}</h2>
+                <p class="muted">You are signed in.</p>
+                <a class="btn btn-block" href="#/">Open my workspace →</a>
+              </div>` : loginPanelHTML('h2')}
           </div>
         </section>
 
@@ -485,13 +488,13 @@
           <h2 class="section-title">What you can do</h2>
           <div class="feature-grid">
             ${[
-              ['▤', 'Keep a case diary', 'Add civil and criminal cases, upload documents and keep a dated log book.'],
-              ['▦', 'Never miss a hearing', 'Hearing dates and reminders appear on your calendar automatically.'],
-              ['↗', 'File online', 'Go straight to the official e-filing portals.'],
-              ['⎙', 'Model forms', 'Download common templates such as a vakalatnama or affidavit.'],
-              ['§', 'Quick references & e-books', 'Search landmark judgments and read summaries of the main acts.'],
-              ['✦', 'Judicial exams', 'Find information on the AIBE and judicial service exams.']
-            ].map(([i, t, d]) => `<div class="feature card"><span class="feature-icon" aria-hidden="true">${i}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}
+              ['▤', 'Keep a case diary', 'Add civil and criminal cases, upload documents and keep a dated log book.', 'cases'],
+              ['▦', 'Never miss a hearing', 'Hearing dates and reminders appear on your calendar automatically.', 'calendar'],
+              ['↗', 'File online', 'Go straight to the official e-filing portals.', 'filing'],
+              ['⎙', 'Model forms', 'Download common templates such as a vakalatnama or affidavit.', 'forms'],
+              ['§', 'Quick references & e-books', 'Search landmark judgments and read the key parts of the main acts.', 'references'],
+              ['✦', 'Judicial exams', 'Find information on the AIBE and judicial service exams.', 'exams']
+            ].map(([i, t, d, r]) => `<a class="feature card" href="#/${r}"><span class="feature-icon" aria-hidden="true">${i}</span><h3>${t}</h3><p>${d}</p></a>`).join('')}
           </div>
         </section>
 
@@ -499,6 +502,8 @@
           <div class="section-head"><h2 class="section-title">Latest news &amp; blogs</h2><a href="#/news">See all →</a></div>
           <div class="news-grid">${latest.map(newsCard).join('')}</div>
         </section>`;
+      const form = $('.login-form', view);
+      if (form) wireLogin(form);
     }
   });
 
@@ -554,70 +559,82 @@
     }
   });
 
-  /* ---- Login (UML: Login → success / unsuccessful) ---- */
+  /* ---- Login (UML: Login → success / unsuccessful) ----
+     The same sign-in panel appears on the home page (as in the prototype) and on #/login. */
+  function loginPanelHTML(headingTag = 'h1') {
+    return `
+      <form class="card auth-card login-form" novalidate>
+        <div class="auth-top"><p class="eyebrow">Advocate workspace</p><span class="auth-mark" aria-hidden="true">✳</span></div>
+        <${headingTag} class="auth-title">Welcome back</${headingTag}>
+        <p class="muted">Sign in to your case workspace.</p>
+        <div class="form-alert" role="alert" hidden></div>
+        ${field({ name: 'email', label: 'Email', type: 'email', required: true, attrs: 'autocomplete="username"' })}
+        ${field({ name: 'password', label: 'Password', type: 'password', required: true, attrs: 'autocomplete="current-password"' })}
+        <button class="btn btn-block" type="submit">Sign in →</button>
+        <div class="demo-fill">
+          <span class="muted">Demo accounts:</span>
+          <button type="button" class="btn btn-sm btn-ghost" data-demo="lawyer">Fill lawyer</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-demo="admin">Fill admin</button>
+        </div>
+        <p class="small">New here? <a href="#/register">Register as an advocate</a></p>
+        <p class="notice small"><strong>Your workspace.</strong> Case records and notes are saved in this browser.
+          <span class="tag tag-sim">Simulated sign-in</span> It only checks accounts saved here and is not a secure login.
+          <a href="#/privacy">Privacy &amp; data information</a></p>
+      </form>`;
+  }
+
+  function wireLogin(form) {
+    $$('[data-demo]', form).forEach(b => b.addEventListener('click', () => {
+      const acct = DEMO_ACCOUNTS[b.dataset.demo];
+      form.elements.email.value = acct.email;
+      form.elements.password.value = acct.password;
+      clearErrors(form);
+    }));
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const el = form.elements;
+      const errors = {};
+      const email = el.email.value.trim();
+      if (!email) errors.email = 'Enter your email.';
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = 'Enter a valid email address.';
+      if (!el.password.value) errors.password = 'Enter your password.';
+      if (!showErrors(form, errors)) return;
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      const res = await login(email, el.password.value);
+      btn.disabled = false;
+      if (!res.ok) {
+        const alert = form.querySelector('.form-alert');
+        alert.hidden = false;
+        alert.textContent = res.msg;
+        el.password.value = '';
+        el.password.setAttribute('aria-invalid', 'true');
+        el.password.focus();
+        return;
+      }
+      toast(`Welcome, ${res.user.name}.`);
+      const after = sessionStorage.getItem('advdiary.after');
+      sessionStorage.removeItem('advdiary.after');
+      go(after && !after.startsWith('login') && !after.startsWith('register') ? after
+        : (res.user.role === 'admin' ? 'admin' : 'dashboard'));
+    });
+  }
+
   route('login', {
     title: 'Sign in',
     guestOnly: true,
     render(view) {
-      view.innerHTML = `
-        <div class="auth-wrap">
-          <form class="card auth-card" id="login-form" novalidate>
-            <p class="eyebrow">Advocate workspace</p>
-            <h1>Welcome back</h1>
-            <p class="muted">Sign in to your case workspace.</p>
-            <div class="form-alert" role="alert" hidden></div>
-            ${field({ name: 'email', label: 'Email', type: 'email', required: true, attrs: 'autocomplete="username"' })}
-            ${field({ name: 'password', label: 'Password', type: 'password', required: true, attrs: 'autocomplete="current-password"' })}
-            <button class="btn btn-block" type="submit">Sign in →</button>
-            <div class="demo-fill">
-              <span class="muted">Demo accounts:</span>
-              <button type="button" class="btn btn-sm btn-ghost" data-demo="lawyer">Fill lawyer</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-demo="admin">Fill admin</button>
-            </div>
-            <p class="small">New here? <a href="#/register">Register as an advocate</a></p>
-            <p class="notice"><span class="tag tag-sim">Simulated</span> This sign-in only checks accounts saved in this browser. It is not a secure login.</p>
-          </form>
-        </div>`;
-      const form = $('#login-form');
-      $$('[data-demo]', form).forEach(b => b.addEventListener('click', () => {
-        const acct = DEMO_ACCOUNTS[b.dataset.demo];
-        form.email.value = acct.email;
-        form.password.value = acct.password;
-        clearErrors(form);
-      }));
-      form.addEventListener('submit', async e => {
-        e.preventDefault();
-        const errors = {};
-        const email = form.email.value.trim();
-        if (!email) errors.email = 'Enter your email.';
-        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = 'Enter a valid email address.';
-        if (!form.password.value) errors.password = 'Enter your password.';
-        if (!showErrors(form, errors)) return;
-        const btn = form.querySelector('button[type="submit"]');
-        btn.disabled = true;
-        const res = await login(email, form.password.value);
-        btn.disabled = false;
-        if (!res.ok) {
-          const alert = form.querySelector('.form-alert');
-          alert.hidden = false;
-          alert.textContent = res.msg;
-          form.password.value = '';
-          form.password.setAttribute('aria-invalid', 'true');
-          form.password.focus();
-          return;
-        }
-        toast(`Welcome, ${res.user.name}.`);
-        const after = sessionStorage.getItem('advdiary.after');
-        sessionStorage.removeItem('advdiary.after');
-        go(after && !after.startsWith('login') && !after.startsWith('register') ? after
-          : (res.user.role === 'admin' ? 'admin' : 'dashboard'));
-      });
+      view.innerHTML = `<div class="auth-wrap">${loginPanelHTML('h1')}</div>`;
+      wireLogin($('.login-form', view));
     }
   });
 
   /* ---- Register + simulated lawyer verification (UML: Register → verify; BR-01, FR-06) ---- */
-  const ENROLL_RE = /^[A-Z]{1,4}\/\d{1,6}\/(\d{4})$/;
-  const PHONE_RE = /^(?:\+?1[\s.-]?)?(?:\([2-9]\d{2}\)|[2-9]\d{2})[\s.-]?[2-9]\d{2}[\s.-]?\d{4}$/;
+  // Worldwide: bar/licence numbers differ by country, so we accept 3–30 letters, numbers, spaces and / - .
+  const ENROLL_RE = /^[A-Z0-9][A-Z0-9\/.\-\s]{1,28}[A-Z0-9]$/;
+  // International phone: optional +, then 7–15 digits (spaces, dashes, dots and brackets allowed)
+  const PHONE_RE = /^\+?[\d\s().-]{7,20}$/;
+  const COUNTRIES = ['Australia', 'Bangladesh', 'Canada', 'Dominican Republic', 'India', 'Ireland', 'Kenya', 'Malaysia', 'Mexico', 'New Zealand', 'Nigeria', 'Pakistan', 'Philippines', 'Singapore', 'South Africa', 'Sri Lanka', 'United Arab Emirates', 'United Kingdom', 'United States', 'Other'];
 
   route('register', {
     title: 'Register',
@@ -628,19 +645,20 @@
           <form class="card auth-card wide-card" id="reg-form" novalidate>
             <p class="eyebrow">Advocates only</p>
             <h1>Create your workspace</h1>
-            <p class="muted">The platform is only for enrolled advocates, so we check your State Bar Council enrollment number.</p>
+            <p class="muted">The platform is only for licensed lawyers and advocates, so we check your bar or licence number. Lawyers from any country can register.</p>
             <div class="form-alert" role="alert" hidden></div>
             <div class="grid-2">
               ${field({ name: 'name', label: 'Full name', required: true, attrs: 'autocomplete="name"' })}
               ${field({ name: 'email', label: 'Email', type: 'email', required: true, attrs: 'autocomplete="email"' })}
-              ${field({ name: 'phone', label: 'Mobile number', type: 'tel', required: true, hint: 'American mobile, e.g. +1 813-606-8593', attrs: 'autocomplete="tel"' })}
-              ${field({ name: 'enrollment', label: 'Bar Council enrollment no.', required: true, hint: 'Format: STATE/NUMBER/YEAR, e.g. D/1234/2015' })}
+              ${field({ name: 'phone', label: 'Mobile number', type: 'tel', required: true, hint: 'Include your country code, e.g. +1 813 555 0142', attrs: 'autocomplete="tel"' })}
+              ${field({ name: 'country', label: 'Country where you are licensed', type: 'select', required: true, options: COUNTRIES })}
+              ${field({ name: 'enrollment', label: 'Bar / licence number', required: true, hint: 'As issued by your bar council or licensing body, e.g. D/1234/2015 or 123456' })}
               ${field({ name: 'address', label: 'Office address', required: true, full: true, attrs: 'autocomplete="street-address"' })}
               ${field({ name: 'password', label: 'Password', type: 'password', required: true, hint: 'At least 8 characters, with a letter and a number', attrs: 'autocomplete="new-password"' })}
               ${field({ name: 'confirm', label: 'Confirm password', type: 'password', required: true, attrs: 'autocomplete="new-password"' })}
             </div>
             <div class="field check">
-              <label><input type="checkbox" name="declare"> I confirm I am an advocate enrolled with a State Bar Council.</label>
+              <label><input type="checkbox" name="declare"> I confirm I am a lawyer or advocate licensed to practise in the country I selected.</label>
               <small class="field-error" data-for="declare"></small>
             </div>
             <div class="field check">
@@ -650,7 +668,7 @@
             <div id="verify-steps" class="verify-steps" hidden aria-live="polite"></div>
             <button class="btn btn-block" type="submit">Verify &amp; register</button>
             <p class="small">Already registered? <a href="#/login">Sign in</a></p>
-            <p class="notice"><span class="tag tag-sim">Simulated</span> Verification only checks the format of the enrollment number. No Bar Council database is contacted.</p>
+            <p class="notice"><span class="tag tag-sim">Simulated</span> Verification only checks the format of the bar / licence number. No bar council or licensing database is contacted.</p>
           </form>
         </div>`;
       const form = $('#reg-form');
@@ -662,14 +680,14 @@
         if (v('name').length < 3) errors.name = 'Enter your full name.';
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) errors.email = 'Enter a valid email address.';
         else if (users.some(u => u.email.toLowerCase() === v('email').toLowerCase())) errors.email = 'An account with this email already exists. Try signing in.';
-        if (!PHONE_RE.test(v('phone'))) errors.phone = 'Enter a 9-digit american mobile number.';
+        const digits = v('phone').replace(/\D/g, '');
+        if (!PHONE_RE.test(v('phone')) || digits.length < 7 || digits.length > 15) errors.phone = 'Enter a phone number with 7–15 digits, including your country code.';
+        if (!v('country')) errors.country = 'Choose the country where you are licensed.';
         if (v('address').length < 5) errors.address = 'Enter your office address.';
         const enrol = v('enrollment').toUpperCase();
-        const m = enrol.match(ENROLL_RE);
-        if (!enrol) errors.enrollment = 'Enter your enrollment number.';
-        else if (!m) errors.enrollment = 'Use the format STATE/NUMBER/YEAR, e.g. D/1234/2015.';
-        else if (+m[1] < 1961 || +m[1] > new Date().getFullYear()) errors.enrollment = 'Enrollment year must be between 1961 and this year.';
-        else if (users.some(u => (u.enrollment || '').toUpperCase() === enrol)) errors.enrollment = 'This enrollment number is already registered.';
+        if (!enrol) errors.enrollment = 'Enter your bar / licence number.';
+        else if (!ENROLL_RE.test(enrol) || !/\d/.test(enrol)) errors.enrollment = 'Use 3–30 letters and numbers (/, - and . allowed), including at least one number.';
+        else if (users.some(u => (u.enrollment || '').toUpperCase() === enrol && (u.country || 'India') === v('country'))) errors.enrollment = 'This licence number is already registered for that country.';
         const pw = form.password.value;
         if (pw.length < 8 || !/[A-Za-z]/.test(pw) || !/\d/.test(pw)) errors.password = 'Use at least 8 characters with a letter and a number.';
         if (form.confirm.value !== pw) errors.confirm = 'Passwords do not match.';
@@ -688,13 +706,13 @@
         btn.disabled = true;
         steps.hidden = false;
         steps.innerHTML = '';
-        for (const s of ['Checking enrollment number format…', 'Checking it is not already registered…', 'Verified (simulated)']) {
+        for (const s of ['Checking licence number format…', 'Checking it is not already registered…', 'Verified (simulated)']) {
           steps.insertAdjacentHTML('beforeend', `<p class="step ok">✓ ${s}</p>`);
           await new Promise(r => setTimeout(r, 350));
         }
         const user = {
           id: uid('L'), role: 'lawyer', name: v('name').startsWith('Adv.') ? v('name') : 'Adv. ' + v('name'),
-          address: v('address'), phone: v('phone'), email: v('email'), enrollment: enrol,
+          address: v('address'), phone: v('phone'), email: v('email'), country: v('country'), enrollment: enrol,
           verified: true, passwordHash: await hash(pw), createdAt: todayISO()
         };
         users.push(user);
@@ -704,7 +722,7 @@
           return;
         }
         await login(user.email, pw);
-        toast('Registration complete. Your enrollment was verified (simulated).');
+        toast('Registration complete. Your licence number was verified (simulated).');
         go('dashboard');
       });
     }
@@ -735,7 +753,7 @@
 
       view.innerHTML = `
         <div class="page-head">
-          <div><p class="eyebrow">${new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+          <div><p class="eyebrow">${new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
           <h1>${greet}, ${esc(user.name.replace(/^Adv\.\s*/, '').split(' ')[0])}</h1></div>
           <div class="actions"><a class="btn" href="#/cases/new">+ Add case</a><a class="btn btn-ghost" href="#/logbook">Write log entry</a></div>
         </div>
@@ -783,7 +801,8 @@
             <h2>What is simulated</h2>
             <ul>
               <li><strong>Sign-in</strong> checks accounts saved in this browser. Passwords are hashed, but this is not a secure login.</li>
-              <li><strong>Lawyer verification</strong> checks only the enrollment number's format. No Bar Council records are contacted.</li>
+              <li><strong>Lawyer verification</strong> checks only the bar / licence number's format. No bar council or licensing records are contacted.</li>
+              <li><strong>Resources</strong> (filing links, references, e-books, exams) currently cover India. Administrators can add material for other countries.</li>
               <li><strong>Database:</strong> the design calls for a MySQL server. Browser storage stands in for it here.</li>
               <li><strong>Sharing a case</strong> copies a summary to your clipboard. Nothing is sent to anyone.</li>
               <li><strong>File online</strong> opens the official portals in a new tab. Nothing is submitted for you.</li>

@@ -7,8 +7,8 @@ Browser(s): __________   Widths: 1440 px desktop and 390 px phone (DevTools devi
 
 | ID | Scenario and action | Expected result | Observed result / Pass-Fail / fix |
 |---|---|---|---|
-| TC-01 | Register with enrollment `bad` | Verification rejected, field highlighted, no account created | |
-| TC-02 | Register with valid details, enrollment `K/777/2020` | "Verified (simulated)" steps, signed in, Overview opens | |
+| TC-01 | Register with phone `12`, no country and licence number `bad` | Three messages (phone, country, licence number), verification rejected, no account created | |
+| TC-02 | Register from another country: Dominican Republic, phone `+1 809 555 0199`, licence `CARD-45821` | "Verified (simulated)" steps, signed in, badge shows the country | |
 | TC-03 | Sign in with the wrong password | "Email or password is incorrect.", password cleared | |
 | TC-04 | Sign in with the demo lawyer | Overview opens with a welcome message | |
 | TC-05 | Click Log out → Confirm | Returned to Sign in with a message | |
@@ -40,6 +40,9 @@ Browser(s): __________   Widths: 1440 px desktop and 390 px phone (DevTools devi
 | TC-31 | As a lawyer, open `#/admin` in the address bar | "That page is only for administrators." | |
 | TC-32 | Repeat key pages at 390 px | Menu button opens sidebar. Nothing overflows | |
 | TC-33 | Open the site in a different browser | Only sample data shown, so storage is per browser (expected limitation) | |
+| TC-34 | As admin, upload a document to a lawyer's case | Listed with "By: Site Administrator" | |
+| TC-35 | Open E-books → Key parts | List of key provisions expands | |
+| TC-36 | Sign in from the panel on the home page | Overview opens | |
 
 ## Issues found and fixed during development
 | Issue | Fix |

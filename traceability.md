@@ -12,14 +12,14 @@
 | 5 | Add case → select case type [Civil / Criminal] → Add details → Update in view page (activity 2) | FR-01, FR-02, BR-03 | "My cases (0)" nav item | Two-step case form (type, then category, then details). New case appears in My cases and on the calendar | Implemented | TC-08, TC-09, TC-10 |
 | 6 | Update details (use case) | FR-02 | — | Edit case form with the same validation | Implemented | TC-11 |
 | 7 | Delete case (sequence 11.3 opt fragment) | — | — | Delete with confirmation. Also removes the case's logs, reminders and documents | Implemented | TC-12 |
-| 8 | Upload documents (use case, activity 2) | FR-01, IR-03, C-04 | — | Multi-file upload per case. Rejects files over 5 MB, empty files and program files. Download | Implemented (files over 1.5 MB stored by name only) | TC-13, TC-14 |
+| 8 | Upload documents (use case, activity 2; Admin per use case description) | FR-01, IR-03, C-04 | — | Multi-file upload per case by the lawyer or admin. Rejects files over 5 MB, empty files and program files. Download | Implemented (files over 1.5 MB stored by name only) | TC-13, TC-14 |
 | 9 | Set reminders → Update calendar (use case, activity 2) | — | Calendar nav item | Reminders per case, past dates blocked. Shown on calendar and overview. Mark done | Implemented | TC-15, TC-16 |
 | 10 | Update logs (Admin) / View logs | FR-05 | "Digital diary" nav item | Log book page (all cases) + log tab on each case. Admin can add updates to any case | Implemented | TC-17 |
 | 11 | Update calendar (Admin) | — | Calendar nav item | Month calendar. Admin adds court notices that appear on the lawyer's calendar | Implemented | TC-18 |
 | 12 | Filing online → Display links → Redirect to respective page | — | — | File online page. Confirmation, then opens the official portal in a new tab. Pop-up blocked message | Simulated (link only, no integration) | TC-19 |
 | 13 | Download model forms → Display forms → Download | — | — | Search and filter forms, preview, download .txt | Implemented (demo templates) | TC-20 |
 | 14 | Reference → Quick references | FR-03, BR-04, NFR-01 | "Case library" nav item | Searchable, filterable list of landmark judgments with an empty state | Implemented (sample content) | TC-21, TC-22 |
-| 15 | Reference → Books | BR-06 | "Legal resources" nav item | E-books page with summaries and links to India Code | Implemented | TC-23 |
+| 15 | Reference → Books (problem statement: detailed information about laws) | BR-06 | "Legal resources" nav item | E-books page with summaries, key parts of each act, and links to India Code. Admin can edit the key parts | Implemented | TC-23 |
 | 16 | Judicial exam information (problem statement) | — | — | Judicial exams page | Implemented (general info) | TC-24 |
 | 17 | View blogs and news updates (use case; public in state 11.5) | FR-04, BR-06 | "Legal updates" nav item | Public News & blogs page with News/Blog filter. Latest posts on the home page. Admin manages posts | Implemented (sample content) | TC-25 |
 | 18 | Feedback → Add feedback | — | "Feedback" nav item | Validated feedback form with rating. Admin inbox with "mark reviewed" | Implemented | TC-26, TC-27 |
@@ -29,6 +29,6 @@
 | 22 | Privacy disclosure | SR-03 | "Privacy & data information" link | Privacy & settings page, demo banner on every page | Implemented | TC-31 |
 | 23 | Responsive web app | NFR-05, IR-01, IR-02, C-03 | Responsive meta tag | Layout tested at 1440 px and 390 px. Sidebar becomes a slide-out menu | Implemented | TC-32 |
 | 24 | MySQL data store (deployment 11.8) | DR-02, DR-03 | "Saved in this browser" notice | Browser localStorage stands in for the database | Simulated | TC-33 |
-| 25 | Available worldwide | NFR-03 | "For advocates in India" tagline | Not implemented. Kept to India per case scope (see decision record) | Out of scope | — |
-| 26 | Real lawyer verification / secure accounts | FR-06, Q-02 | — | Needs a server and Bar Council data | Deferred | — |
+| 25 | Available worldwide | NFR-03, IR-01 | "For advocates in India" tagline | Lawyers from any country can register (country list, international phone numbers, any bar / licence format). India-specific resources are labeled "Currently: India" | Implemented | TC-01, TC-02 |
+| 26 | Real lawyer verification / secure accounts | FR-06, Q-02 | — | Needs a server and each country's bar / licensing data | Deferred | — |
 | 27 | Shared data between users | Q-04 | — | Needs a server database | Deferred | — |

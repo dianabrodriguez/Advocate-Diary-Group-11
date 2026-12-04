@@ -33,7 +33,7 @@
       const links = Store.get('links');
       view.innerHTML = `
         <div class="page-head"><div><h1>File online</h1>
-          <p class="muted">Go straight to the official e-filing and case-status portals.</p></div></div>
+          <p class="muted">Go straight to the official e-filing and case-status portals. <span class="tag">Currently: India</span></p></div></div>
         <p class="notice"><span class="tag tag-sim">Link only</span> These are links to official government websites. Advocate Diary does not connect to them or submit anything for you.</p>
         ${links.length ? `<div class="link-grid">${links.map(l => `
           <article class="card link-card">
@@ -115,7 +115,7 @@
       const cats = ['All', ...new Set(refs.map(r => r.category))];
       view.innerHTML = `
         <div class="page-head"><div><h1>Quick references</h1>
-          <p class="muted">Landmark judgments to refer to quickly. Search by name, topic or year.</p></div>
+          <p class="muted">Landmark judgments to refer to quickly. Search by name, topic or year. <span class="tag">Currently: India</span></p></div>
           <div class="actions"><a class="btn btn-ghost" href="#/books">E-books →</a></div></div>
         <div class="toolbar">
           <input type="search" id="ref-q" placeholder="e.g. arrest, privacy, 1997" aria-label="Search references">
@@ -157,7 +157,7 @@
       const books = Store.get('books');
       view.innerHTML = `
         <div class="page-head"><div><h1>E-books</h1>
-          <p class="muted">The main acts, with a short summary and a link to the official text on India Code.</p></div>
+          <p class="muted">The main acts, with a summary, their key parts, and a link to the official text. <span class="tag">Currently: India</span> <span class="tag tag-sim">Study notes</span></p></div>
           <div class="actions"><a class="btn btn-ghost" href="#/references">← Quick references</a></div></div>
         ${books.length ? `<div class="book-grid">${books.map(b => `
           <article class="card book">
@@ -166,7 +166,9 @@
               <p class="meta"><span class="tag">${esc(b.category)}</span> ${b.year}</p>
               <h3>${esc(b.title)}</h3>
               <p>${esc(b.summary)}</p>
-              ${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">Read the official text ↗</a>` : ''}
+              ${Array.isArray(b.parts) && b.parts.length ? `<details class="key-parts"><summary>Key parts (${b.parts.length})</summary>
+                <ul>${b.parts.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
+              ${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">Read the full official text ↗</a>` : ''}
             </div>
           </article>`).join('')}</div>`
           : `<div class="empty">No e-books have been added yet.</div>`}`;
@@ -181,7 +183,7 @@
       const exams = Store.get('exams');
       view.innerHTML = `
         <div class="page-head"><div><h1>Judicial exams</h1>
-          <p class="muted">Exams for advocates and for entry into the judiciary.</p></div></div>
+          <p class="muted">Exams for advocates and for entry into the judiciary. <span class="tag">Currently: India</span></p></div></div>
         <p class="notice"><span class="tag tag-sim">General information</span> Dates and eligibility rules change. Always read the official notification.</p>
         ${exams.map(x => `
           <article class="card exam">
@@ -308,7 +310,8 @@
         { name: 'year', label: 'Year', type: 'number', required: true, attrs: 'min="1800" step="1"' },
         { name: 'category', label: 'Category', type: 'select', options: ['Constitutional', 'Criminal', 'Civil', 'Family'], required: true },
         { name: 'url', label: 'Link to official text', type: 'url', hint: 'Optional. Must start with https://' },
-        { name: 'summary', label: 'Summary', type: 'textarea', required: true, min: 10, full: true }
+        { name: 'summary', label: 'Summary', type: 'textarea', required: true, min: 10, full: true },
+        { name: 'parts', label: 'Key parts (one per line)', type: 'textarea', full: true, list: true }
       ]
     },
     exams: {
@@ -387,12 +390,13 @@
   function adminLawyers(body) {
     const users = Store.get('users').filter(u => u.role === 'lawyer');
     const cases = Store.get('cases');
-    body.innerHTML = `<p class="notice"><span class="tag tag-sim">Simulated</span> "Verified" means the enrollment number passed the format check at registration.</p>
+    body.innerHTML = `<p class="notice"><span class="tag tag-sim">Simulated</span> "Verified" means the bar / licence number passed the format check at registration.</p>
       <table class="table card">
-      <thead><tr><th>Name</th><th>Email</th><th>Enrollment no.</th><th>Status</th><th>Cases</th><th>Joined</th></tr></thead>
+      <thead><tr><th>Name</th><th>Email</th><th>Country</th><th>Bar / licence no.</th><th>Status</th><th>Cases</th><th>Joined</th></tr></thead>
       <tbody>${users.map(u => `<tr>
         <td data-label="Name">${esc(u.name)}</td><td data-label="Email">${esc(u.email)}</td>
-        <td data-label="Enrollment">${esc(u.enrollment)}</td>
+        <td data-label="Country">${esc(u.country || '—')}</td>
+        <td data-label="Licence no.">${esc(u.enrollment)}</td>
         <td data-label="Status">${u.verified ? '<span class="status status-open">Verified</span>' : '<span class="status status-closed">Pending</span>'}</td>
         <td data-label="Cases">${cases.filter(c => c.lawyerId === u.id).length}</td>
         <td data-label="Joined">${fmtDate(u.createdAt)}</td></tr>`).join('')}</tbody></table>`;
@@ -460,7 +464,7 @@
             <h2>${item ? `Edit ${schema.singular}` : `Add ${schema.singular}`}</h2>
             <div class="form-alert" role="alert" hidden></div>
             <div class="grid-2">
-              ${schema.fields.map(f => field({ ...f, value: item ? item[f.name] : (f.type === 'date' ? todayISO() : (f.name === 'author' ? user.name : '')) })).join('')}
+              ${schema.fields.map(f => field({ ...f, value: item ? (f.list && Array.isArray(item[f.name]) ? item[f.name].join('\n') : item[f.name]) : (f.type === 'date' ? todayISO() : (f.name === 'author' ? user.name : '')) })).join('')}
             </div>
             <div class="form-foot"><span></span><div class="actions">
               ${item ? '<button type="button" class="btn btn-ghost" id="crud-cancel">Cancel</button>' : ''}
@@ -486,7 +490,8 @@
         const data = {};
         schema.fields.forEach(f => {
           const val = (form.elements[f.name].value || '').trim();
-          data[f.name] = f.type === 'number' ? (val === '' ? '' : Number(val)) : val;
+          data[f.name] = f.list ? val.split('\n').map(x => x.trim()).filter(Boolean)
+            : f.type === 'number' ? (val === '' ? '' : Number(val)) : val;
           if (f.required && !val) errors[f.name] = `${f.label} is required.`;
           else if (f.min && val && val.length < f.min) errors[f.name] = `${f.label} needs at least ${f.min} characters.`;
           else if (f.type === 'url' && val && !/^https:\/\/[^\s.]+\.[^\s]+$/i.test(val)) errors[f.name] = 'Enter a full web address starting with https://';

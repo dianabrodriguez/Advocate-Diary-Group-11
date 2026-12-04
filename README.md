@@ -2,7 +2,7 @@
 
 ISM 3113 Systems Analysis & Design: final project, **Group 11**.
 
-A browser-based case workspace for advocates in India. Lawyers keep a diary of their cases (log book, hearing calendar, reminders and documents), go to the official e-filing portals, download model forms, look up landmark judgments and the main acts, read news and blogs, and send feedback. An administrator keeps the shared content up to date and can add court notices and log updates to any case.
+A browser-based case workspace for lawyers and advocates. Lawyers from any country can register; the legal resources currently cover India. Lawyers keep a diary of their cases (log book, hearing calendar, reminders and documents), go to the official e-filing portals, download model forms, look up landmark judgments and the main acts, read news and blogs, and send feedback. An administrator keeps the shared content up to date and can add court notices and log updates to any case.
 
 - **Live site:** https://dianabrodriguez.github.io/Advocate-Diary-Group-11/ *(confirm after enabling GitHub Pages)*
 - **Repository:** https://github.com/dianabrodriguez/Advocate-Diary-Group-11
@@ -10,14 +10,14 @@ A browser-based case workspace for advocates in India. Lawyers keep a diary of t
 ## How to try it
 
 1. Open the live site. The home page and **News & blogs** are public, so no sign-in is needed.
-2. Click **Sign in**, then **Fill lawyer** or **Fill admin**:
+2. In the sign-in panel on the home page, click **Fill lawyer** or **Fill admin**, then **Sign in**:
 
 | Role | Email | Password |
 |---|---|---|
 | Lawyer | `demo.lawyer@example.com` | `Demo@123` |
 | Admin | `demo.admin@example.com` | `Admin@123` |
 
-These are fake demo accounts. You can also **Register** a new lawyer account. Enrollment numbers use the format `STATE/NUMBER/YEAR`, for example `K/777/2020`.
+These are fake demo accounts. You can also **Register** a new lawyer account. Choose the country where you are licensed and enter a bar / licence number (3–30 letters and numbers with at least one number, for example `CARD-45821`). Phone numbers need a country code, for example `+1 809 555 0199`.
 
 3. To demonstrate auto-logout, open **Privacy & settings** and set the timeout to **1 minute**.
 4. **Privacy & settings → Reset to sample data** restores the original demo data.
@@ -29,12 +29,12 @@ These are fake demo accounts. You can also **Register** a new lawyer account. En
 | Register / Login / Logout | Registration with simulated lawyer verification. Login shows success or error messages. Logout asks for confirmation. Auto-logout after inactivity, with a 30-second warning. |
 | Overview | Open cases, hearings in the next 14 days, pending and overdue reminders, recent log entries. |
 | My cases | Add a case (Civil/Criminal, then category, then details), edit, delete with confirmation, search, filter by type and status, sort. |
-| Case detail | Log book entries, document upload and download, reminders (mark done or delete), share a summary. |
+| Case detail | Log book entries, document upload and download (lawyer or admin), reminders (mark done or delete), share a summary. |
 | Log book | Every log entry across your cases, with search and a case filter. Admins can add updates to any case. |
 | Calendar | Month view of hearings, reminders and court notices. Admins can add court notices. |
 | File online | Links to official e-filing and case-status portals. Asks for confirmation before leaving the site. |
 | Model forms | Preview and download templates (.txt). |
-| Quick references / E-books | Searchable landmark judgments. Summaries of the main acts with links to India Code. |
+| Quick references / E-books | Searchable landmark judgments. Summaries and key parts of the main acts, with links to India Code. |
 | Judicial exams | Information on the AIBE and the judicial service exams. |
 | Feedback | Validated form with a rating. Lawyers see their own feedback and its status. |
 | Admin panel | Add, edit and delete news, model forms, filing links, references, e-books and exams. Read feedback and mark it reviewed. View all cases and lawyers. |
@@ -45,23 +45,28 @@ These are fake demo accounts. You can also **Register** a new lawyer account. En
 
 - **Storage:** all data is kept in this browser's `localStorage`. The deployment diagram calls for a MySQL server, which GitHub Pages cannot run. Data is **not shared** between browsers, devices or users.
 - **Sign-in is simulated.** Passwords are SHA-256 hashed in the browser, but this is not secure authentication.
-- **Lawyer verification is simulated.** Only the format of the enrollment number is checked (`STATE/NUMBER/YEAR`, year 1961 to the current year). No Bar Council database is contacted.
+- **Lawyer verification is simulated.** Only the format of the bar / licence number is checked (3–30 letters and numbers, at least one number, no duplicates within the same country). No bar council or licensing database is contacted.
 - **Sharing a case** copies a text summary to the clipboard. Nothing is sent to anyone.
 - **File online** only links to the official portals. Nothing is submitted.
 - **Documents:** files over 1.5 MB are saved by name only, because browser storage is limited to about 5 MB. Files over 5 MB and program files (.exe, .bat, .js …) are rejected.
 - **Content:** news, blogs, references, forms and exam information are sample content written for the class demo. They are not legal advice.
-- **Scope:** India only. See the decision record for how this was reconciled with the interview's "worldwide" requirement.
+- **Scope:** worldwide registration (interview NFR-03). Filing links, references, e-books and exam information currently cover India, the case's setting, and are labeled "Currently: India". Admins can add material for other countries.
 
 ## Project structure
 
+All files sit in the repository root, so GitHub Pages serves them directly.
+
 ```
-index.html          page shell (header, sidebar, top bar)
-css/styles.css      all styles, responsive breakpoints at 900px and 600px
-js/data.js          localStorage data layer and sample data (shared)
-js/app.js           router, helpers, auth, auto-logout, overview, home, news, privacy (Person 1)
-js/cases.js         cases, case detail, documents, reminders, log book, calendar   (Person 2)
-js/resources.js     file online, forms, references, e-books, exams, feedback, admin (Person 3)
-docs/               traceability map, decision record, test notes, GenAI log
+index.html          page shell (header, sidebar, top bar); loads the files below
+styles.css          all styles; responsive breakpoints at 900px and 600px
+data.js             localStorage data layer and sample data (shared)
+app.js              router, helpers, sign-in/register, auto-logout, home, overview, news, privacy (Person 1)
+cases.js            cases, case detail, documents, reminders, log book, calendar (Person 2)
+resources.js        file online, forms, references, e-books, exams, feedback, admin panel (Person 3)
+traceability.md     requirements traceability map
+decision-record.md  prototype decision record
+test-notes.md       test and limitation notes
+ai-log.md           GenAI development log
 ```
 
 ## Run locally

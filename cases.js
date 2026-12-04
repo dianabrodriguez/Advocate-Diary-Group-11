@@ -49,7 +49,7 @@
         <div class="toolbar">
           <input type="search" id="case-q" placeholder="Search by number, title, client or court" aria-label="Search cases">
           <div class="chips" role="group" aria-label="Filter by case type">
-            ${['All', 'Civil', 'Criminal'].map((t, i) => `<button class="chip ${i ? '' : 'on'}" data-type="${t}" aria-pressed="${!i}">${t}</button>`).join('')}
+            ${['All', 'Civil', 'Criminal'].map((t, i) => `<button class="chip ${i ? '' : 'on'}" data-type="${t}" aria-pressed="${!i}">${t} <span class="chip-count">${casesFor(user).filter(c => t === 'All' || c.caseType === t).length}</span></button>`).join('')}
           </div>
           <select id="case-status" aria-label="Filter by status">
             <option value="">All statuses</option>${STATUSES.map(s => `<option>${s}</option>`).join('')}
@@ -340,7 +340,7 @@
   /* ---- Documents (UML: Upload documents; interview IR-03, BR-03) ---- */
   function drawDocs(panel, c, user) {
     const docs = Store.get('documents').filter(d => d.caseId === c.caseId).sort((a, b) => b.uploadedAt.localeCompare(a.uploadedAt));
-    const canEdit = user.role === 'lawyer';
+    const canEdit = true; // Lawyer and Admin both upload (UML: Admin is responsible for uploading documents)
     panel.innerHTML = `
       ${canEdit ? `
       <div class="upload">
@@ -352,11 +352,12 @@
         <p class="notice small"><span class="tag tag-sim">Demo limit</span> Files are kept in this browser. Files over 1.5 MB are listed by name only, because browser storage is small.</p>
       </div>` : ''}
       ${docs.length ? `<table class="table">
-        <thead><tr><th>File</th><th>Size</th><th>Uploaded</th><th><span class="sr-only">Actions</span></th></tr></thead>
+        <thead><tr><th>File</th><th>Size</th><th>Uploaded</th><th>By</th><th><span class="sr-only">Actions</span></th></tr></thead>
         <tbody>${docs.map(d => `<tr>
           <td data-label="File">📄 ${esc(d.name)} ${d.sample ? '<span class="tag tag-sim">sample</span>' : ''}</td>
           <td data-label="Size">${fmtSize(d.size)}</td>
           <td data-label="Uploaded">${fmtDate(d.uploadedAt)}</td>
+          <td data-label="By">${esc(d.uploadedBy || (d.sample ? 'Sample' : '—'))}</td>
           <td class="row-actions">
             ${d.dataUrl ? `<a class="link-btn" href="${d.dataUrl}" download="${esc(d.name)}">Download</a>` : '<span class="muted small">Name only</span>'}
             ${canEdit ? `<button class="link-btn danger" data-del="${esc(d.id)}">Delete</button>` : ''}
@@ -374,7 +375,7 @@
         if (BLOCKED_EXT.includes(ext)) { toast(`"${f.name}" was not uploaded: program files are not allowed.`, 'error'); continue; }
         if (f.size === 0) { toast(`"${f.name}" is empty and was not uploaded.`, 'error'); continue; }
         if (f.size > MAX_FILE) { toast(`"${f.name}" is larger than 5 MB and was not uploaded.`, 'error'); continue; }
-        const doc = { id: uid('D'), caseId: c.caseId, name: f.name, type: f.type || 'unknown', size: f.size, uploadedAt: todayISO(), dataUrl: null };
+        const doc = { id: uid('D'), caseId: c.caseId, name: f.name, type: f.type || 'unknown', size: f.size, uploadedAt: todayISO(), uploadedBy: user.name, dataUrl: null };
         if (f.size <= MAX_STORED) {
           doc.dataUrl = await new Promise(res => {
             const r = new FileReader();
@@ -604,7 +605,7 @@
       const draw = () => {
         const all = events();
         const y = calMonth.getFullYear(), m = calMonth.getMonth();
-        $('#cal-title').textContent = calMonth.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+        $('#cal-title').textContent = calMonth.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
         const first = new Date(y, m, 1);
         const start = (first.getDay() + 6) % 7; // Monday first
         const days = new Date(y, m + 1, 0).getDate();

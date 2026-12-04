@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  const PREFIX = 'advdiary.v1.';
+  const PREFIX = 'advdiary.v3.'; // bump when the sample data changes
 
   // Local-time YYYY-MM-DD (avoids UTC date shifts late in the evening)
   function iso(d) {
@@ -32,15 +32,21 @@
     users: [
       {
         id: 'L-1001', role: 'lawyer', name: 'Adv. Priya Sharma',
-        address: 'Saket, New Delhi', phone: '+1 3057983345',
-        email: 'demo.lawyer@example.com', enrollment: 'D/1234/2015',
+        address: 'Saket, New Delhi', phone: '+91 98100 00001',
+        email: 'demo.lawyer@example.com', country: 'India', enrollment: 'D/1234/2015',
         verified: true, demoPassword: 'Demo@123', createdAt: daysFromNow(-200)
       },
       {
         id: 'L-1002', role: 'lawyer', name: 'Adv. Rohan Iyer',
-        address: 'Fort, Mumbai', phone: '+1 9632584123',
-        email: 'rohan.iyer@example.com', enrollment: 'MAH/5521/2019',
+        address: 'Fort, Mumbai', phone: '+91 98200 00002',
+        email: 'rohan.iyer@example.com', country: 'India', enrollment: 'MAH/5521/2019',
         verified: true, demoPassword: 'Demo@123', createdAt: daysFromNow(-90)
+      },
+      {
+        id: 'L-1003', role: 'lawyer', name: 'Atty. Maria Lopez',
+        address: 'Downtown, Tampa, FL', phone: '+1 813 555 0142',
+        email: 'maria.lopez@example.com', country: 'United States', enrollment: 'FL-0123456',
+        verified: true, demoPassword: 'Demo@123', createdAt: daysFromNow(-20)
       },
       {
         id: 'A-0001', role: 'admin', name: 'Site Administrator',
@@ -79,7 +85,11 @@
       { caseId: 'C-2001', lawyerId: 'L-1002', caseNum: 'WP 908/2026', caseType: 'Civil', subType: 'Writ',
         title: 'Joshi v. Municipal Corporation', client: 'A. Joshi', court: 'Bombay High Court',
         caseDate: daysFromNow(-40), nextHearing: daysFromNow(6), status: 'Open',
-        notes: 'Challenge to demolition notice.' }
+        notes: 'Challenge to demolition notice.' },
+      { caseId: 'C-3001', lawyerId: 'L-1003', caseNum: '26-CA-004512', caseType: 'Civil', subType: 'Contract',
+        title: 'Rivera v. Bayside Supply LLC', client: 'J. Rivera', court: 'Circuit Court, Hillsborough County',
+        caseDate: daysFromNow(-15), nextHearing: daysFromNow(12), status: 'Open',
+        notes: 'Breach of a supply agreement.' }
     ],
 
     // ---- Log book (UML: View case details and logs / Update logs) ----
@@ -201,22 +211,28 @@
     books: [
       { id: 'B-1', title: 'The Constitution of India', year: 1950, category: 'Constitutional',
         summary: 'The supreme law of India: fundamental rights, directive principles, and the structure of government.',
-        url: 'https://www.indiacode.nic.in/' },
+        url: 'https://www.indiacode.nic.in/',
+        parts: ['Preamble: India as a sovereign, socialist, secular, democratic republic', 'Part III, Fundamental Rights (Articles 12–35), including equality (Art. 14) and life and personal liberty (Art. 21)', 'Article 32: the right to approach the Supreme Court to enforce fundamental rights', 'Part IV, Directive Principles of State Policy (Articles 36–51)', 'Part IVA, Fundamental Duties (Article 51A)', 'Article 226: High Courts\' power to issue writs', 'Article 368: procedure for amending the Constitution'] },
       { id: 'B-2', title: 'Bharatiya Nyaya Sanhita, 2023', year: 2023, category: 'Criminal',
         summary: 'Substantive criminal law that replaced the Indian Penal Code from 1 July 2024.',
-        url: 'https://www.indiacode.nic.in/' },
+        url: 'https://www.indiacode.nic.in/',
+        parts: ['Replaced the Indian Penal Code, 1860 for offences committed on or after 1 July 2024', 'General explanations and exceptions (who can be held criminally liable)', 'Offences against the body, such as murder and hurt', 'Offences against property, such as theft, extortion and cheating', 'Adds offences such as organised crime and terrorist acts', 'Introduces community service as a form of punishment'] },
       { id: 'B-3', title: 'Bharatiya Nagarik Suraksha Sanhita, 2023', year: 2023, category: 'Criminal',
         summary: 'Criminal procedure law that replaced the Code of Criminal Procedure from 1 July 2024.',
-        url: 'https://www.indiacode.nic.in/' },
+        url: 'https://www.indiacode.nic.in/',
+        parts: ['Replaced the Code of Criminal Procedure, 1973 from 1 July 2024', 'Registration of information and investigation, including Zero FIR and electronic FIR', 'Arrest, summons and warrants', 'Bail and bonds', 'Trial procedures and timelines for investigation and judgment', 'Wider use of electronic means and video conferencing'] },
       { id: 'B-4', title: 'Bharatiya Sakshya Adhiniyam, 2023', year: 2023, category: 'Criminal',
         summary: 'Law of evidence that replaced the Indian Evidence Act from 1 July 2024.',
-        url: 'https://www.indiacode.nic.in/' },
+        url: 'https://www.indiacode.nic.in/',
+        parts: ['Replaced the Indian Evidence Act, 1872 from 1 July 2024', 'Relevancy of facts', 'Electronic and digital records treated as documents', 'Burden of proof', 'Examination of witnesses'] },
       { id: 'B-5', title: 'Code of Civil Procedure, 1908', year: 1908, category: 'Civil',
         summary: 'Procedure for civil suits, appeals and execution of decrees.',
-        url: 'https://www.indiacode.nic.in/' },
+        url: 'https://www.indiacode.nic.in/',
+        parts: ['158 sections, plus the First Schedule of Orders and Rules', 'Section 9: civil courts try all suits of a civil nature unless barred', 'Section 10 (stay of suit) and Section 11 (res judicata)', 'Section 89: settlement of disputes outside court', 'Order VII: the plaint. Order VIII: the written statement', 'Order XXXIX: temporary injunctions'] },
       { id: 'B-6', title: 'Indian Contract Act, 1872', year: 1872, category: 'Civil',
         summary: 'General principles of contract law, including offer, acceptance, consideration and breach.',
-        url: 'https://www.indiacode.nic.in/' }
+        url: 'https://www.indiacode.nic.in/',
+        parts: ['Section 2: definitions (proposal, acceptance, promise, consideration)', 'Section 10: which agreements are contracts', 'Sections 13–22: free consent (coercion, undue influence, fraud, misrepresentation, mistake)', 'Section 73: compensation for loss caused by breach', 'Indemnity and guarantee, bailment, and agency'] }
     ],
 
     // ---- Judicial exams (problem statement) ----
